@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {"id": "fc-pattern", "concept_id": "major-scale", "objective_id": "recall-step-pattern",
+     "front": "Step pattern of the major scale (W = whole, H = half)", "back": "W W H W W W H"},
+    {"id": "fc-natural-half", "concept_id": "half-whole-steps", "objective_id": "explain-half-steps",
+     "front": "Which two pairs of white keys are a half step apart?", "back": "E-F and B-C"},
+    {"id": "fc-g-major", "concept_id": "major-scale", "objective_id": "build-major-scale",
+     "front": "Which note is sharpened in G major?", "back": "F sharp"},
+    {"id": "fc-f-major", "concept_id": "major-scale", "objective_id": "build-major-scale",
+     "front": "Which note is flattened in F major?", "back": "B flat"}
+  ]
+}

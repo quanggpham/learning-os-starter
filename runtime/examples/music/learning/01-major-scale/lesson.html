@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The major scale</title>
+<link rel="stylesheet" href="/sdk/lesson.css">
+<script src="/sdk/learning-sdk.js" defer></script>
+<style>
+  .kb { position: relative; height: 170px; max-width: 760px; margin: 1rem 0; user-select: none; }
+  .kb button { position: absolute; top: 0; border: 1px solid var(--los-border-strong); cursor: pointer; padding: 0 0 .5rem; display: flex; align-items: flex-end; justify-content: center; font: inherit; font-size: var(--los-text-xs); }
+  .kb .w { height: 100%; background: #fdfdfb; color: #333; border-radius: 0 0 6px 6px; z-index: 1; }
+  .kb .b { height: 60%; background: #222; color: #eee; border-radius: 0 0 4px 4px; z-index: 2; }
+  .kb button.on { background: var(--los-accent); color: var(--los-accent-contrast); }
+  .kb button.picked { box-shadow: inset 0 -6px 0 var(--los-warning); }
+  .kb button:focus-visible { outline: 3px solid var(--los-accent); outline-offset: 2px; }
+  .steps { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 2.2rem; padding: 0; list-style: none; }
+  .steps li { padding: .25rem .6rem; border-radius: 6px; background: var(--los-surface); border: 1px solid var(--los-border); font-variant-numeric: tabular-nums; }
+  .steps li.h { border-color: var(--los-warning); }
+</style>
+</head>
+<body>
+<main class="los-lesson" data-lesson-id="major-scale">
+
+<header>
+  <p class="los-eyebrow">Scales and intervals · Lesson 1</p>
+  <h1>The major scale</h1>
+  <p class="los-lede">Seven notes, two sizes of step, one pattern. Learn it by playing it.</p>
+</header>
+
+<section aria-labelledby="goals">
+  <h2 id="goals">By the end you can</h2>
+  <ul class="los-objectives">
+    <li><span class="los-bloom">Remember</span> The step pattern of the major scale.</li>
+    <li><span class="los-bloom">Understand</span> Why E–F and B–C are half steps.</li>
+    <li><span class="los-bloom">Apply</span> Build a major scale from any starting note.</li>
+  </ul>
+  <p class="los-muted">Sound plays only when you press a key. Every key also shows its name, so you can work without sound.</p>
+</section>
+
+<section aria-labelledby="kb-h">
+  <h2 id="kb-h">The keyboard</h2>
+  <form class="los-activity" data-los="prediction" data-question="p-white-keys">
+    <span class="los-activity-kind">Predict first</span>
+    <span class="los-activity-title">Are all neighbouring white keys the same distance apart?</span>
+    <fieldset class="los-choices">
+      <legend class="visually-hidden">Your prediction</legend>
+      <label><input type="radio" name="answer" value="same"> Yes, every pair is a whole step</label>
+      <label><input type="radio" name="answer" value="different"> No, some neighbouring white keys are closer</label>
+    </fieldset>
+    <div class="los-row"><button type="submit">Lock in prediction</button></div>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+
+  <p>A <strong>half step</strong> is the distance between two adjacent keys, black or white. A <strong>whole step</strong> is two half steps. Play E then F, then F then G: count the keys you pass.</p>
+  <div class="kb" id="kb" role="group" aria-label="Keyboard from C4 to C6"></div>
+  <p id="kb-readout" class="los-sim-readout" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="build-h" data-los-reveal-after="p-white-keys" hidden>
+  <h2 id="build-h">Explore: build a scale</h2>
+  <p>Press <em>Start building</em>, then click eight keys going up. The lesson shows the size of each step you made. Try C first, then try starting on G and find the one key that must change.</p>
+  <div class="los-row">
+    <button type="button" id="build">Start building</button>
+    <button type="button" id="play">Play my scale</button>
+    <button type="button" id="clear">Clear</button>
+  </div>
+  <ol class="steps" id="steps" aria-label="Steps between your notes"></ol>
+  <p id="build-readout" class="los-sim-readout" role="status" aria-live="polite"></p>
+
+  <aside class="los-callout los-key-insight">
+    <span class="los-callout-title">The pattern</span>
+    <p>Whole, whole, half, whole, whole, whole, half. On C the half steps land on E–F and B–C, so C major needs no black keys. Start anywhere else and some notes must be raised or lowered to keep the pattern.</p>
+  </aside>
+
+  <form class="los-activity" data-los="quiz" data-question="q-pattern" data-hints="2">
+    <span class="los-activity-kind">Check your understanding</span>
+    <span class="los-activity-title">Which step pattern produces a major scale?</span>
+    <fieldset class="los-choices">
+      <legend class="visually-hidden">Choose one</legend>
+      <label><input type="radio" name="answer" value="a"> W W H W W W H</label>
+      <label><input type="radio" name="answer" value="b"> W H W W H W W</label>
+      <label><input type="radio" name="answer" value="c"> W W W H W W H</label>
+      <label><input type="radio" name="answer" value="d"> H W W W H W W</label>
+    </fieldset>
+    <div class="los-row"><button type="submit">Check</button><button type="button" data-los-hint>Hint</button></div>
+    <ol class="los-hints" data-los-hints></ol>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+
+  <form class="los-activity" data-los="quiz" data-question="q-g-major" data-type="short_answer" data-hints="2">
+    <span class="los-activity-kind">Build it</span>
+    <label class="los-activity-title" for="g-ans">Build G major. Which note needs a sharp? (for example C#)</label>
+    <input id="g-ans" name="answer" autocomplete="off">
+    <div class="los-row"><button type="submit">Check</button><button type="button" data-los-hint>Hint</button></div>
+    <ol class="los-hints" data-los-hints></ol>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+
+  <aside class="los-callout los-misconception">
+    <span class="los-callout-title">“White keys are whole steps, black keys are half steps”</span>
+    <p>Step size is about adjacency, not colour. E–F is a half step between two white keys; F♯–G♯ is a whole step between two black keys.</p>
+  </aside>
+</section>
+
+<section aria-labelledby="explain-h">
+  <h2 id="explain-h">Explain it</h2>
+  <form class="los-activity" data-los="explain" data-question="x-half-steps">
+    <span class="los-activity-kind">In your own words</span>
+    <label class="los-activity-title" for="x-hs">Why is E to F a half step but F to G a whole step, even though all three are white keys?</label>
+    <textarea id="x-hs" name="response"></textarea>
+    <div class="los-row"><button type="submit">Submit</button></div>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+</section>
+
+<section class="los-summary" aria-labelledby="sum">
+  <h2 id="sum">Summary</h2>
+  <ul>
+    <li>Half step = adjacent keys; whole step = two half steps.</li>
+    <li>E–F and B–C are the white-key half steps.</li>
+    <li>Major scale: W W H W W W H, using each letter name once.</li>
+    <li>G major needs F♯; F major needs B♭.</li>
+  </ul>
+  <p class="los-row"><button type="button" data-los-complete class="los-button-primary">I have finished this lesson</button></p>
+</section>
+
+<footer class="los-sources">
+  <h2>Sources and limitations</h2>
+  <ol><li><a href="https://viva.pressbooks.pub/openmusictheory/" rel="noreferrer">Open Music Theory, version 2</a></li></ol>
+  <p>Equal temperament, English note names, simple synthesized tones.</p>
+</footer>
+</main>
+
+<script>
+(function () {
+  var BASE = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+  var NAMES = [], OCT = [];
+  for (var n = 0; n <= 24; n++) { NAMES.push(BASE[n % 12]); OCT.push(4 + Math.floor(n / 12)); }
+  var kb = document.getElementById("kb"), readout = document.getElementById("kb-readout");
+  var audio = null, building = false, picked = [], keys = [];
+  var whiteW = 100 / 15;
+  var whiteIndex = 0;
+  NAMES.forEach(function (name, i) {
+    var black = name.indexOf("♯") > 0;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = black ? "b" : "w";
+    b.textContent = name + OCT[i];
+    b.setAttribute("aria-label", (black ? name.replace("♯", " sharp") : name) + " " + OCT[i]);
+    if (black) { b.style.left = (whiteIndex * whiteW - whiteW * 0.3) + "%"; b.style.width = (whiteW * 0.6) + "%"; }
+    else { b.style.left = (whiteIndex * whiteW) + "%"; b.style.width = whiteW + "%"; whiteIndex++; }
+    b.addEventListener("click", function () { press(i); });
+    kb.appendChild(b);
+    keys.push(b);
+  });
+
+  function tone(i, when) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var t = audio.currentTime + (when || 0);
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = "triangle";
+      o.frequency.value = 261.63 * Math.pow(2, i / 12);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t); o.stop(t + 0.65);
+    } catch (e) { /* no audio available: names still show */ }
+  }
+
+  var last = null;
+  function press(i) {
+    tone(i);
+    keys[i].classList.add("on");
+    setTimeout(function () { keys[i].classList.remove("on"); }, 200);
+    if (last !== null && last !== i) {
+      var d = Math.abs(i - last);
+      readout.textContent = NAMES[last] + " to " + NAMES[i] + ": " + d + " half step" + (d === 1 ? "" : "s") + (d === 2 ? " (a whole step)" : "");
+    } else readout.textContent = NAMES[i];
+    last = i;
+    if (building) pick(i);
+  }
+
+  var stepsEl = document.getElementById("steps"), buildOut = document.getElementById("build-readout");
+  function pick(i) {
+    if (picked.length && i <= picked[picked.length - 1]) { buildOut.textContent = "Go up: choose a key to the right of " + NAMES[picked[picked.length - 1]] + "."; return; }
+    picked.push(i);
+    keys[i].classList.add("picked");
+    renderSteps();
+    if (picked.length === 8) {
+      building = false;
+      var pattern = steps().map(function (d) { return d === 2 ? "W" : d === 1 ? "H" : d; }).join(" ");
+      var ok = pattern === "W W H W W W H";
+      buildOut.textContent = (ok ? "✓ That is a major scale pattern: " : "That pattern is " + pattern + ". A major scale is W W H W W W H. ") + (ok ? pattern : "Find where it differs.");
+      if (window.Learning) window.Learning.recordSimulation({ action: "build_scale", state: { tonic: NAMES[picked[0]], pattern: pattern, matches_major: ok }, conceptId: "major-scale" });
+    }
+  }
+  function steps() { var s = []; for (var k = 1; k < picked.length; k++) s.push(picked[k] - picked[k - 1]); return s; }
+  function renderSteps() {
+    stepsEl.replaceChildren();
+    steps().forEach(function (d, k) {
+      var li = document.createElement("li");
+      li.textContent = NAMES[picked[k]] + "→" + NAMES[picked[k + 1]] + ": " + (d === 2 ? "W" : d === 1 ? "H" : d + " half steps");
+      if (d === 1) li.className = "h";
+      stepsEl.appendChild(li);
+    });
+  }
+  function clear() { picked.forEach(function (i) { keys[i].classList.remove("picked"); }); picked = []; renderSteps(); buildOut.textContent = ""; }
+  document.getElementById("build").addEventListener("click", function () { clear(); building = true; buildOut.textContent = "Click the first note of your scale."; });
+  document.getElementById("clear").addEventListener("click", function () { clear(); building = false; });
+  document.getElementById("play").addEventListener("click", function () { picked.forEach(function (i, k) { tone(i, k * 0.35); }); });
+})();
+</script>
+</body>
+</html>

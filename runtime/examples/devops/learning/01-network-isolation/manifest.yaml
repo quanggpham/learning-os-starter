@@ -1,0 +1,50 @@
+schema_version: 1
+id: network-isolation
+title: Network isolation and naming
+version: 1
+module: isolation
+description: Why each container has its own "localhost", and how containers find each other by name.
+prerequisites: []
+objectives:
+  - id: understand-isolation
+    concept_id: network-namespace
+    bloom: understand
+    knowledge_type: conceptual
+    description: Explain what a network namespace isolates and what "localhost" means inside a container.
+  - id: explain-name-resolution
+    concept_id: container-dns
+    bloom: understand
+    knowledge_type: conceptual
+    description: Explain why containers resolve each other by name on a user-defined bridge but not on the default bridge.
+  - id: recall-port-publishing
+    concept_id: port-publishing
+    bloom: remember
+    knowledge_type: factual
+    description: Recall how to publish a container port on the host and that EXPOSE does not publish.
+estimated_minutes: 35
+artifacts:
+  - type: interactive_lesson
+    path: lesson.html
+    title: Network isolation (interactive)
+  - type: notes
+    path: notes.md
+  - type: assessment
+    path: assessment.json
+  - type: flashcards
+    path: flashcards.json
+sources:
+  - url: https://docs.docker.com/engine/network/drivers/bridge/
+    title: Docker docs - Bridge network driver
+    type: official_documentation
+    accessed: "2026-12-03"
+  - url: https://man7.org/linux/man-pages/man7/network_namespaces.7.html
+    title: network_namespaces(7) - Linux manual page
+    type: official_documentation
+    accessed: "2026-12-03"
+  - url: https://docs.docker.com/reference/dockerfile/
+    title: Dockerfile reference (EXPOSE)
+    type: official_documentation
+    accessed: "2026-12-03"
+limitations: >-
+  Simplified to Docker's bridge driver on Linux. Host networking, overlay networks, IPv6 and Docker Desktop's VM
+  layer are deliberately left out. The simulation shows reachability rules, not packet-level behaviour.

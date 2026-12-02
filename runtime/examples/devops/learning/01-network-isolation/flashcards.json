@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {"id": "fc-localhost", "concept_id": "network-namespace", "objective_id": "understand-isolation",
+     "front": "Inside a container, what does localhost refer to?", "back": "The container itself (its own loopback in its own network namespace)"},
+    {"id": "fc-publish", "concept_id": "port-publishing", "objective_id": "recall-port-publishing",
+     "front": "docker run option that publishes container port 80 on host port 8080", "back": "-p 8080:80"},
+    {"id": "fc-expose", "concept_id": "port-publishing", "objective_id": "recall-port-publishing",
+     "front": "Does EXPOSE in a Dockerfile publish a port on the host?", "back": "No, it only documents the port"},
+    {"id": "fc-default-bridge", "concept_id": "container-dns", "objective_id": "explain-name-resolution",
+     "front": "On the default bridge network, how can containers reach each other?", "back": "Only by IP address (names need a user-defined network)"}
+  ]
+}

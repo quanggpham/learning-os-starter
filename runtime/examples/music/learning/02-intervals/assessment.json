@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "assessments": [
+    {
+      "id": "interval-drill",
+      "version": 1,
+      "title": "Practice: naming intervals",
+      "mode": "practice",
+      "instructions": "Count letter names for the number, then half steps for the quality.",
+      "items": [
+        {
+          "id": "drill-c-g",
+          "type": "multiple_choice",
+          "objective_id": "identify-intervals",
+          "prompt": "C up to G is a…",
+          "choices": [
+            {"id": "p5", "text": "Perfect fifth"},
+            {"id": "m6", "text": "Minor sixth"},
+            {"id": "p4", "text": "Perfect fourth"}
+          ],
+          "answer": "p5",
+          "hints": ["Count the letters C D E F G.", "Then count half steps: 7 half steps is perfect."],
+          "explanation": "Five letter names (C D E F G) and 7 half steps: a perfect fifth."
+        },
+        {
+          "id": "drill-e-g",
+          "type": "multiple_choice",
+          "objective_id": "identify-intervals",
+          "prompt": "E up to G is a…",
+          "choices": [
+            {"id": "maj3", "text": "Major third"},
+            {"id": "m3", "text": "Minor third"},
+            {"id": "p4", "text": "Perfect fourth"}
+          ],
+          "answer": "m3",
+          "choice_feedback": {"maj3": "It is a third, but count the half steps: E-F-F♯-G is 3, not 4."},
+          "hints": ["Letters: E F G, so it is a third.", "Half steps: E to F is a half step. Count from there."],
+          "explanation": "Three letter names, 3 half steps (E-F, F-F♯, F♯-G): a minor third."
+        },
+        {
+          "id": "drill-explain",
+          "type": "open_explanation",
+          "objective_id": "explain-quality",
+          "prompt": "C to E and E to G are both thirds. Explain why one is major and the other minor.",
+          "hints": ["How many letter names does each span?", "Now count half steps in each. Where is the white-key half step?"],
+          "rubric_id": "r-quality"
+        }
+      ]
+    },
+    {
+      "id": "intervals-final",
+      "version": 1,
+      "title": "Final check: intervals",
+      "mode": "summative",
+      "items": [
+        {
+          "id": "final-semitones",
+          "type": "short_answer",
+          "objective_id": "identify-intervals",
+          "prompt": "How many half steps are in a major sixth?",
+          "answer": ["9", "nine"],
+          "explanation": "C to A: 9 half steps."
+        },
+        {
+          "id": "final-d-f",
+          "type": "multiple_choice",
+          "objective_id": "identify-intervals",
+          "transfer": true,
+          "prompt": "D up to F is a…",
+          "choices": [
+            {"id": "m3", "text": "Minor third"},
+            {"id": "maj3", "text": "Major third"},
+            {"id": "p4", "text": "Perfect fourth"}
+          ],
+          "answer": "m3",
+          "explanation": "D E F: a third; D-D♯-E-F is 3 half steps: minor."
+        },
+        {
+          "id": "final-explain",
+          "type": "teach_back",
+          "objective_id": "explain-quality",
+          "prompt": "Teach a beginner how to tell a major third from a minor third on the keyboard, using an example that is not C-E or E-G.",
+          "rubric_id": "r-quality"
+        }
+      ]
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "r-quality",
+      "version": 1,
+      "objective_id": "explain-quality",
+      "expected_evidence": [
+        "Number comes from counting letter names (both are thirds)",
+        "Quality comes from counting half steps: 4 = major third, 3 = minor third",
+        "Applies the count correctly to the example used"
+      ],
+      "criteria": [
+        {"id": "number", "description": "Explains how the interval number is found."},
+        {"id": "quality", "description": "Explains quality by half-step count, correctly."},
+        {"id": "example", "description": "Uses a correct example (for the teach-back, a new one)."}
+      ],
+      "acceptable_alternatives": ["Uses the major scale of the lower note as a ruler (the third degree gives the major third)"],
+      "common_misconceptions": ["Quality depends on whether the notes are black or white keys", "Minor intervals sound sad and that defines them"],
+      "partial_achievement": "Explains number or quality but not both, or with a counting error.",
+      "independence_requirements": "Met independently only if produced without hints for this item.",
+      "limitations": "Written explanation; aural identification is not assessed."
+    }
+  ]
+}

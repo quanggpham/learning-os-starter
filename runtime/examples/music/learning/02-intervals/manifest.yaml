@@ -1,0 +1,30 @@
+schema_version: 1
+id: naming-intervals
+title: Naming intervals
+version: 1
+module: intervals
+description: Name the distance between two notes with a number and a quality, using the major scale as a ruler.
+prerequisites: [major-scale]
+objectives:
+  - id: identify-intervals
+    concept_id: interval
+    bloom: apply
+    knowledge_type: procedural
+    description: Name intervals within an octave by number and quality.
+  - id: explain-quality
+    concept_id: interval
+    bloom: understand
+    knowledge_type: conceptual
+    description: Explain why C to E and E to G are both thirds but of different quality.
+estimated_minutes: 30
+artifacts:
+  - type: notes
+    path: notes.md
+  - type: assessment
+    path: assessment.json
+sources:
+  - url: https://viva.pressbooks.pub/openmusictheory/
+    title: Open Music Theory, version 2 (Gotham et al.), chapter on intervals
+    type: textbook
+    accessed: "2026-12-03"
+limitations: Covers simple intervals within an octave; compound, augmented and diminished intervals are only mentioned.

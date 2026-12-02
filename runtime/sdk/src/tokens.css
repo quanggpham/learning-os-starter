@@ -1,0 +1,145 @@
+/* Learning OS design tokens: the single source for the portal and generated lessons (see DESIGN.md). */
+:root {
+  color-scheme: light;
+  --los-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --los-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+
+  --los-text-xs: 0.8125rem;
+  --los-text-sm: 0.9375rem;
+  --los-text-base: 1.0625rem;
+  --los-text-lg: 1.25rem;
+  --los-text-xl: 1.625rem;
+  --los-text-2xl: 2.125rem;
+  --los-text-3xl: 2.875rem;
+  --los-leading: 1.6;
+  --los-leading-tight: 1.2;
+  --los-measure: 68ch;
+
+  --los-space-1: 4px;
+  --los-space-2: 8px;
+  --los-space-3: 12px;
+  --los-space-4: 16px;
+  --los-space-5: 24px;
+  --los-space-6: 32px;
+  --los-space-7: 48px;
+  --los-space-8: 72px;
+
+  --los-radius-sm: 6px;
+  --los-radius: 10px;
+  --los-radius-lg: 16px;
+  --los-border-width: 1px;
+
+  --los-bg: #ffffff;
+  --los-surface: #f6f6f3;
+  --los-elevated: #ffffff;
+  --los-text: #16171a;
+  --los-text-muted: #595c63;
+  --los-border: #e2e2de;
+  --los-border-strong: #c9c9c3;
+  --los-accent: #2155cf;
+  --los-accent-soft: #e9effc;
+  --los-accent-contrast: #ffffff;
+
+  /* Status colours are always paired with an icon or a word; never rely on colour alone. */
+  --los-success: #1b7342;
+  --los-success-soft: #e7f4ec;
+  --los-warning: #8f5500;
+  --los-warning-soft: #fbf1e1;
+  --los-danger: #b42318;
+  --los-danger-soft: #fdecea;
+  --los-info: #5638c0;
+  --los-info-soft: #efebfb;
+  --los-neutral-soft: #efefec;
+
+  /* Diagram semantics */
+  --los-diagram-node: #ffffff;
+  --los-diagram-node-stroke: #8a8d94;
+  --los-diagram-edge: #8a8d94;
+  --los-diagram-focus: var(--los-accent);
+  --los-diagram-muted: #c9c9c3;
+  --los-diagram-flow: #1b7342;
+  --los-diagram-fault: #b42318;
+
+  --los-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --los-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.05);
+
+  --los-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --los-duration-fast: 120ms;
+  --los-duration: 200ms;
+  --los-duration-slow: 320ms;
+
+  --los-focus: 0 0 0 2px var(--los-bg), 0 0 0 4px var(--los-accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --los-bg: #111214;
+  --los-surface: #18191c;
+  --los-elevated: #1f2024;
+  --los-text: #ececee;
+  --los-text-muted: #a5a8ae;
+  --los-border: #2c2e33;
+  --los-border-strong: #3d4047;
+  --los-accent: #86a8ff;
+  --los-accent-soft: #1c2643;
+  --los-accent-contrast: #0b1020;
+  --los-success: #6fd39a;
+  --los-success-soft: #14271c;
+  --los-warning: #f2bd6b;
+  --los-warning-soft: #2c2213;
+  --los-danger: #ff8f84;
+  --los-danger-soft: #2f1714;
+  --los-info: #b8a7ff;
+  --los-info-soft: #221d36;
+  --los-neutral-soft: #24262a;
+  --los-diagram-node: #1f2024;
+  --los-diagram-node-stroke: #8d9098;
+  --los-diagram-edge: #8d9098;
+  --los-diagram-muted: #3d4047;
+  --los-diagram-flow: #6fd39a;
+  --los-diagram-fault: #ff8f84;
+  --los-shadow-sm: none;
+  --los-shadow: 0 0 0 1px var(--los-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --los-bg: #111214;
+    --los-surface: #18191c;
+    --los-elevated: #1f2024;
+    --los-text: #ececee;
+    --los-text-muted: #a5a8ae;
+    --los-border: #2c2e33;
+    --los-border-strong: #3d4047;
+    --los-accent: #86a8ff;
+    --los-accent-soft: #1c2643;
+    --los-accent-contrast: #0b1020;
+    --los-success: #6fd39a;
+    --los-success-soft: #14271c;
+    --los-warning: #f2bd6b;
+    --los-warning-soft: #2c2213;
+    --los-danger: #ff8f84;
+    --los-danger-soft: #2f1714;
+    --los-info: #b8a7ff;
+    --los-info-soft: #221d36;
+    --los-neutral-soft: #24262a;
+    --los-diagram-node: #1f2024;
+    --los-diagram-node-stroke: #8d9098;
+    --los-diagram-edge: #8d9098;
+    --los-diagram-muted: #3d4047;
+    --los-diagram-flow: #6fd39a;
+    --los-diagram-fault: #ff8f84;
+    --los-shadow-sm: none;
+    --los-shadow: 0 0 0 1px var(--los-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --los-duration-fast: 0ms;
+    --los-duration: 0ms;
+    --los-duration-slow: 0ms;
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "assessments": [
+    {
+      "id": "major-scale-checkpoints",
+      "version": 1,
+      "title": "Lesson checkpoints",
+      "mode": "checkpoint",
+      "items": [
+        {
+          "id": "p-white-keys",
+          "type": "prediction",
+          "objective_id": "explain-half-steps",
+          "prompt": "Before playing: are all neighbouring white keys the same distance apart?",
+          "choices": [
+            {"id": "same", "text": "Yes, every pair of neighbouring white keys is a whole step"},
+            {"id": "different", "text": "No, some neighbouring white keys are closer than others"}
+          ],
+          "answer": "different",
+          "hints": ["Look for places with no black key between two white keys."],
+          "explanation": "E-F and B-C have no black key between them, so they are half steps. All other neighbouring white keys are whole steps."
+        },
+        {
+          "id": "q-pattern",
+          "type": "multiple_choice",
+          "objective_id": "recall-step-pattern",
+          "prompt": "Which step pattern produces a major scale?",
+          "choices": [
+            {"id": "a", "text": "W W H W W W H"},
+            {"id": "b", "text": "W H W W H W W"},
+            {"id": "c", "text": "W W W H W W H"},
+            {"id": "d", "text": "H W W W H W W"}
+          ],
+          "answer": "a",
+          "choice_feedback": {
+            "b": "That is the natural minor pattern.",
+            "c": "Play it from C: you get F sharp. That is the Lydian mode, not major."
+          },
+          "hints": ["Play C major on the keyboard and listen where the half steps fall.", "In C major the half steps are E-F and B-C: degrees 3-4 and 7-8."],
+          "explanation": "Whole, whole, half, whole, whole, whole, half. In C major the half steps fall on E-F (3-4) and B-C (7-8)."
+        },
+        {
+          "id": "q-g-major",
+          "type": "short_answer",
+          "objective_id": "build-major-scale",
+          "prompt": "Build G major. Which note needs a sharp? (Type the note, for example C#)",
+          "answer": ["F#", "F sharp", "F♯"],
+          "hints": ["Write the letters G A B C D E F G, then check each step against W W H W W W H.", "Check the step from E to the 7th degree: it must be whole."],
+          "explanation": "G A B C D E F♯ G. From E the pattern needs a whole step, so F becomes F♯, which also leaves a half step up to G."
+        },
+        {
+          "id": "x-half-steps",
+          "type": "open_explanation",
+          "objective_id": "explain-half-steps",
+          "prompt": "Explain in your own words why E to F is a half step but F to G is a whole step, even though all three are white keys.",
+          "rubric_id": "r-half-steps"
+        }
+      ]
+    },
+    {
+      "id": "major-scale-final",
+      "version": 1,
+      "title": "Final check: major scales on your own",
+      "mode": "summative",
+      "instructions": "Answer without hints or the keyboard's scale builder.",
+      "items": [
+        {
+          "id": "s-d-major",
+          "type": "multiple_select",
+          "objective_id": "build-major-scale",
+          "prompt": "Which notes are sharp in D major? Select all that apply.",
+          "choices": [
+            {"id": "c", "text": "C♯"},
+            {"id": "f", "text": "F♯"},
+            {"id": "g", "text": "G♯"},
+            {"id": "b", "text": "B♯"}
+          ],
+          "answer": ["c", "f"],
+          "explanation": "D E F♯ G A B C♯ D."
+        },
+        {
+          "id": "s-f-major",
+          "type": "short_answer",
+          "objective_id": "build-major-scale",
+          "transfer": true,
+          "prompt": "F major needs one flat. Which note? (for example Eb)",
+          "answer": ["Bb", "B flat", "B♭"],
+          "explanation": "F G A B♭ C D E F. A to B would be a whole step, but degrees 3-4 must be a half step."
+        },
+        {
+          "id": "s-explain-build",
+          "type": "scenario",
+          "objective_id": "build-major-scale",
+          "transfer": true,
+          "prompt": "A friend builds E major as E F G A B C D E. Without giving the answer away, explain what went wrong and how they can check each step.",
+          "rubric_id": "r-build"
+        }
+      ]
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "r-half-steps",
+      "version": 1,
+      "objective_id": "explain-half-steps",
+      "expected_evidence": [
+        "Defines a half step as adjacent keys (no key between them)",
+        "Notes there is no black key between E and F but there is one (F sharp / G flat) between F and G"
+      ],
+      "criteria": [
+        {"id": "definition", "description": "Correct definition of half and whole step."},
+        {"id": "keyboard", "description": "Uses the keyboard layout (presence or absence of a black key) to explain."}
+      ],
+      "acceptable_alternatives": ["Counts semitones or frets instead of keys, with the same reasoning"],
+      "common_misconceptions": ["Any two neighbouring white keys are a whole step", "Black keys are the only half steps"],
+      "partial_achievement": "Correct definition without applying it to E-F, or the reverse.",
+      "independence_requirements": "Met independently only if produced without hints for this item.",
+      "limitations": "Judges understanding of the keyboard model, not aural recognition."
+    },
+    {
+      "id": "r-build",
+      "version": 1,
+      "objective_id": "build-major-scale",
+      "expected_evidence": [
+        "Identifies that the friend used only natural notes and so did not follow W W H W W W H",
+        "Describes checking each step against the pattern and raising notes that are too low (F, G, C, D need sharps in E major)"
+      ],
+      "criteria": [
+        {"id": "diagnosis", "description": "Names the error: letters are right, but the step sizes are not."},
+        {"id": "method", "description": "Gives a step-by-step checking method the friend can reuse."},
+        {"id": "guidance", "description": "Guides rather than only giving the answer."}
+      ],
+      "acceptable_alternatives": ["Points to the key signature of E major (four sharps), if the reasoning is explained"],
+      "common_misconceptions": ["Changing letter names (for example using G flat instead of F sharp)"],
+      "partial_achievement": "States the correct scale without explaining the method, or the method with a wrong result.",
+      "independence_requirements": "Met independently only if produced without hints during the final check.",
+      "limitations": "Written explanation only; playing is not assessed."
+    }
+  ]
+}

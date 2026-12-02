@@ -1,0 +1,32 @@
+schema_version: 1
+id: corroborating-accounts
+title: Corroborating conflicting accounts
+version: 1
+module: corroboration
+description: Four accounts of the same event disagree. Compare them, explain why, and decide what you can claim.
+prerequisites: [sourcing-1789]
+objectives:
+  - id: corroborate-accounts
+    concept_id: corroboration
+    bloom: analyze
+    knowledge_type: procedural
+    description: Compare several accounts of one event, identify agreements and conflicts, and explain conflicts using sourcing.
+  - id: judge-claim
+    concept_id: corroboration
+    bloom: evaluate
+    knowledge_type: metacognitive
+    description: Judge how strongly the evidence supports a claim and state what would change the judgement.
+estimated_minutes: 45
+artifacts:
+  - type: notes
+    path: notes.md
+  - type: practice
+    path: practice
+  - type: assessment
+    path: assessment.json
+sources:
+  - title: "Wineburg, S. S. (1991). Historical problem solving: A study of the cognitive processes used in the evaluation of documentary and pictorial evidence. Journal of Educational Psychology, 83(1), 73-87."
+    type: peer_reviewed
+limitations: >-
+  The practice archive is entirely fictional, written for this exercise so that the evidence can be designed to conflict
+  in instructive ways. Real archives are larger, less tidy, and often missing the document you need most.

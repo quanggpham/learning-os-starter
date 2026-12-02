@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourcing a document from 1789</title>
+<link rel="stylesheet" href="/sdk/lesson.css">
+<script src="/sdk/learning-sdk.js" defer></script>
+<style>
+  .tl { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; border-top: 2px solid var(--los-border-strong); }
+  .tl li { position: relative; padding-top: .9rem; }
+  .tl li::before { content: ""; position: absolute; top: -7px; left: .6rem; width: 12px; height: 12px; border-radius: 50%; background: var(--los-surface); border: 2px solid var(--los-border-strong); }
+  .tl li.seen::before { background: var(--los-accent); border-color: var(--los-accent); }
+  .tl li.doc::before { background: var(--los-warning); border-color: var(--los-warning); }
+  .tl button { all: unset; cursor: pointer; display: block; font-size: var(--los-text-sm); line-height: 1.3; padding: .25rem .4rem; border-radius: 6px; }
+  .tl button:hover, .tl button[aria-pressed="true"] { background: var(--los-accent-soft); }
+  .tl button:focus-visible { box-shadow: var(--los-focus); }
+  .tl .date { display: block; font-weight: 600; }
+  .tl-detail { min-height: 6.5rem; padding: 1rem 1.25rem; border-left: 3px solid var(--los-accent); background: var(--los-surface); border-radius: 0 8px 8px 0; }
+  .excerpt { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; line-height: 1.65; padding: 1rem 1.25rem; border-left: 3px solid var(--los-border-strong); }
+  @media (max-width: 640px) { .tl { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--los-border-strong); } .tl li { padding: 0 0 0 1rem; } .tl li::before { top: .5rem; left: -7px; } }
+</style>
+</head>
+<body>
+<main class="los-lesson" data-lesson-id="sourcing-1789">
+
+<header>
+  <p class="los-eyebrow">Reading primary sources · Lesson 1</p>
+  <h1>Sourcing a document from 1789</h1>
+  <p class="los-lede">Who wrote it, when, for whom and why: four questions that change how you read a famous text.</p>
+</header>
+
+<section aria-labelledby="goals">
+  <h2 id="goals">By the end you can</h2>
+  <ul class="los-objectives">
+    <li><span class="los-bloom">Remember</span> Tell a primary from a secondary source, for a given question.</li>
+    <li><span class="los-bloom">Apply</span> Source a document: author, date, audience, purpose, and what they suggest.</li>
+    <li><span class="los-bloom">Understand</span> Explain how the events of 1789 shape what the Declaration says.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="problem">
+  <h2 id="problem">A question to hold on to</h2>
+  <p>Article 1 of the Declaration of the Rights of Man and of the Citizen says that men “are born and remain free and equal in rights”.
+     In 1789 France still allowed slavery in its colonies and women could not vote. Were the authors hypocrites, or did the words mean
+     something different to them? You cannot answer this from the words alone. You need to know <em>who</em> wrote them, <em>when</em> and <em>why</em>.</p>
+</section>
+
+<section aria-labelledby="ps">
+  <h2 id="ps">Primary and secondary sources</h2>
+  <p>A <strong>primary source</strong> was made during the period you study, by someone involved in or close to the events. A <strong>secondary source</strong> is a later account built from primary sources.</p>
+  <form class="los-activity" data-los="quiz" data-question="q-primary" data-hints="2">
+    <span class="los-activity-kind">Check your understanding</span>
+    <span class="los-activity-title">You are studying the French Revolution. Which of these is a primary source?</span>
+    <fieldset class="los-choices">
+      <legend class="visually-hidden">Choose one</legend>
+      <label><input type="radio" name="answer" value="a"> A 2005 history textbook chapter on 1789</label>
+      <label><input type="radio" name="answer" value="b"> A deputy’s letter to his wife written in Versailles in June 1789</label>
+      <label><input type="radio" name="answer" value="c"> A documentary that interviews historians</label>
+      <label><input type="radio" name="answer" value="d"> An encyclopedia article on the National Assembly</label>
+    </fieldset>
+    <div class="los-row"><button type="submit">Check</button><button type="button" data-los-hint>Hint</button></div>
+    <ol class="los-hints" data-los-hints></ol>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+  <form class="los-activity" data-los="quiz" data-question="q-question-matters" data-type="true_false" data-hints="2">
+    <span class="los-activity-kind">True or false</span>
+    <span class="los-activity-title">A 1950s textbook about 1789 can be a primary source.</span>
+    <fieldset class="los-choices">
+      <legend class="visually-hidden">True or false</legend>
+      <label><input type="radio" name="answer" value="true"> True</label>
+      <label><input type="radio" name="answer" value="false"> False</label>
+    </fieldset>
+    <div class="los-row"><button type="submit">Check</button><button type="button" data-los-hint>Hint</button></div>
+    <ol class="los-hints" data-los-hints></ol>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+</section>
+
+<section aria-labelledby="src">
+  <h2 id="src">Read the label before the text</h2>
+  <p>Historians start with the source information, not the content. Studying how historians and students read the same documents,
+     Wineburg (1991) found that historians checked the author and date first and read every document as someone’s claim,
+     made for a reason. Students tended to read documents as neutral reports.</p>
+  <aside class="los-callout los-key-insight">
+    <span class="los-callout-title">The four sourcing questions</span>
+    <p>Who made it? When and where? For whom? Why? Then ask: given those answers, what would I expect this document to stress, and what might it leave out?</p>
+  </aside>
+  <form class="los-activity" data-los="prediction" data-question="p-before-reading">
+    <span class="los-activity-kind">Predict before you read</span>
+    <span class="los-activity-title">An assembly that has just taken power from an absolute king writes a list of rights. What will it stress most?</span>
+    <fieldset class="los-choices">
+      <legend class="visually-hidden">Your prediction</legend>
+      <label><input type="radio" name="answer" value="limits"> Limits on arbitrary power, and where legitimate authority comes from</label>
+      <label><input type="radio" name="answer" value="duties"> The duties citizens owe to the king</label>
+      <label><input type="radio" name="answer" value="economy"> Detailed economic policy</label>
+    </fieldset>
+    <div class="los-row"><button type="submit">Lock in prediction</button></div>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+</section>
+
+<section aria-labelledby="tl-h" data-los-reveal-after="p-before-reading" hidden>
+  <h2 id="tl-h">Explore: summer 1789</h2>
+  <p>Open each event. Notice where the Declaration falls, and what had just happened before it.</p>
+  <ol class="tl" id="timeline" aria-label="Timeline of 1789"></ol>
+  <div class="tl-detail" id="tl-detail" role="region" aria-live="polite" aria-label="Event details"><p class="los-muted">Choose an event above.</p></div>
+
+  <h3>The text: three articles</h3>
+  <blockquote class="excerpt">
+    <p><strong>1.</strong> Men are born and remain free and equal in rights. Social distinctions may be founded only upon the general good.</p>
+    <p><strong>3.</strong> The principle of all sovereignty resides essentially in the nation. No body nor individual may exercise any authority which does not proceed directly from the nation.</p>
+    <p><strong>6.</strong> Law is the expression of the general will. […]</p>
+    <footer class="los-muted">English translation, The Avalon Project, Yale Law School.</footer>
+  </blockquote>
+
+  <form class="los-activity" data-los="explain" data-question="x-sourcing">
+    <span class="los-activity-kind">Source it</span>
+    <label class="los-activity-title" for="x-src">Who wrote the Declaration, when, for whom and why? Then name one thing in the three articles that these answers help explain.</label>
+    <textarea id="x-src" name="response"></textarea>
+    <div class="los-row"><button type="submit">Submit</button></div>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+  <aside class="los-callout los-misconception">
+    <span class="los-callout-title">“Old means reliable” and “biased means useless”</span>
+    <p>Being from 1789 does not make a document neutral, and having a purpose does not make it worthless. The Declaration is excellent evidence of what its authors wanted the new order to stand on; it is weaker evidence of how French people actually lived in 1789.</p>
+  </aside>
+</section>
+
+<section aria-labelledby="teach">
+  <h2 id="teach">Teach it back</h2>
+  <aside class="los-callout los-socratic">
+    <span class="los-callout-title">Before you write</span>
+    <p>If the Declaration had been written in 1788, before any of these events, which of the three articles would have been the most dangerous to write, and to whom?</p>
+  </aside>
+  <form class="los-activity" data-los="feynman" data-question="f-context">
+    <span class="los-activity-kind">Feynman explanation</span>
+    <label class="los-activity-title" for="f-ctx">Explain to a friend why it matters that the Declaration was adopted in August 1789. Use at least two events from the timeline.</label>
+    <textarea id="f-ctx" name="response"></textarea>
+    <div class="los-row"><button type="submit">Submit my explanation</button></div>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+</section>
+
+<section class="los-summary" aria-labelledby="sum">
+  <h2 id="sum">Summary</h2>
+  <ul>
+    <li>Primary or secondary depends on the question you ask of the source.</li>
+    <li>Source first: who, when, for whom, why. Then read the content as a claim made for a reason.</li>
+    <li>The Declaration was adopted on 26 August 1789 by the National Constituent Assembly, after the fall of the Bastille and the abolition of feudal privileges.</li>
+    <li>Context explains both what it stresses (sovereignty of the nation, law as general will) and whom its authors had in mind.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="reflect">
+  <h2 id="reflect">Reflect</h2>
+  <form class="los-activity" data-los="reflection" data-prompt="Back to the opening question: hypocrisy, or a different meaning?" data-concept="contextualization">
+    <label class="los-activity-title" for="refl">Back to the opening question: hypocrisy, or a different meaning of “men … equal in rights”? What would you need to read next to decide?</label>
+    <textarea id="refl" name="response"></textarea>
+    <div class="los-row">
+      <label>Confidence <select name="confidence"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+      <button type="submit">Save reflection</button>
+    </div>
+    <div class="los-feedback" data-los-feedback></div>
+  </form>
+  <p class="los-row"><button type="button" data-los-complete class="los-button-primary">I have finished this lesson</button></p>
+  <p class="los-muted">Finishing records that you studied the lesson. The final check is what shows you can source a document on your own.</p>
+</section>
+
+<footer class="los-sources">
+  <h2>Sources and limitations</h2>
+  <ol>
+    <li><a href="https://avalon.law.yale.edu/18th_century/rightsof.asp" rel="noreferrer">Declaration of the Rights of Man, 1789 (The Avalon Project, Yale Law School)</a></li>
+    <li>Wineburg, S. S. (1991). Historical problem solving: A study of the cognitive processes used in the evaluation of documentary and pictorial evidence. <em>Journal of Educational Psychology</em>, 83(1), 73–87.</li>
+  </ol>
+  <p>Uses an English translation. The timeline is limited to the events this lesson needs.</p>
+</footer>
+</main>
+
+<script>
+(function () {
+  var events = [
+    { date: "5 May", title: "Estates-General opens", text: "The King summons the Estates-General to Versailles to solve the state's financial crisis. It had not met since 1614." },
+    { date: "17 June", title: "National Assembly", text: "Deputies of the Third Estate declare themselves the National Assembly, claiming to represent the nation." },
+    { date: "20 June", title: "Tennis Court Oath", text: "Locked out of their hall, the deputies swear not to separate until France has a constitution." },
+    { date: "14 July", title: "Fall of the Bastille", text: "Crowds in Paris take the royal fortress and prison. Royal authority in the capital collapses." },
+    { date: "4 August", title: "Privileges abolished", text: "In a night session the Assembly votes to abolish feudal privileges, the legal basis of the old social order." },
+    { date: "26 August", title: "Declaration adopted", text: "The Assembly adopts the Declaration of the Rights of Man and of the Citizen as the preamble to a future constitution.", doc: true },
+    { date: "5–6 October", title: "March on Versailles", text: "Parisian women march to Versailles; the royal family is brought to Paris." }
+  ];
+  var list = document.getElementById("timeline"), detail = document.getElementById("tl-detail");
+  var seen = {};
+  events.forEach(function (e, i) {
+    var li = document.createElement("li");
+    if (e.doc) li.className = "doc";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="date"></span><span class="t"></span>';
+    b.querySelector(".date").textContent = e.date + " 1789";
+    b.querySelector(".t").textContent = e.title;
+    b.addEventListener("click", function () { show(i); });
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+  function show(i) {
+    var e = events[i];
+    Array.prototype.forEach.call(list.querySelectorAll("button"), function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
+    list.children[i].classList.add("seen");
+    detail.replaceChildren();
+    var h = document.createElement("h4"); h.textContent = e.date + " 1789: " + e.title;
+    var p = document.createElement("p"); p.textContent = e.text;
+    detail.append(h, p);
+    seen[i] = true;
+    if (window.Learning) window.Learning.recordSimulation({ action: "open_event", state: { event: e.title, opened: Object.keys(seen).length }, conceptId: "contextualization" });
+  }
+})();
+</script>
+</body>
+</html>

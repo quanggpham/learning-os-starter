@@ -1,0 +1,155 @@
+/* Shared lesson components. Lessons link /sdk/lesson.css and use these classes (DESIGN.md §Lesson components). */
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--los-bg); }
+
+body {
+  margin: 0;
+  font-family: var(--los-font-sans);
+  font-size: var(--los-text-base);
+  line-height: var(--los-leading);
+  color: var(--los-text);
+  background: var(--los-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.los-lesson { max-width: 820px; margin: 0 auto; padding: var(--los-space-7) var(--los-space-5) var(--los-space-8); }
+.los-lesson > * + * { margin-top: var(--los-space-6); }
+.los-lesson p, .los-lesson li { max-width: var(--los-measure); }
+
+h1, h2, h3 { line-height: var(--los-leading-tight); letter-spacing: -0.015em; margin: 0 0 var(--los-space-3); }
+h1 { font-size: var(--los-text-3xl); font-weight: 700; }
+h2 { font-size: var(--los-text-xl); font-weight: 650; margin-top: var(--los-space-7); }
+h3 { font-size: var(--los-text-lg); font-weight: 600; }
+p { margin: 0 0 var(--los-space-3); }
+code, pre, kbd { font-family: var(--los-font-mono); font-size: 0.92em; }
+code { background: var(--los-neutral-soft); padding: 1px 5px; border-radius: var(--los-radius-sm); }
+pre { background: var(--los-surface); border: var(--los-border-width) solid var(--los-border); border-radius: var(--los-radius);
+      padding: var(--los-space-4); overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+a { color: var(--los-accent); text-underline-offset: 3px; }
+
+.los-eyebrow { font-size: var(--los-text-sm); font-weight: 500; color: var(--los-text-muted); margin-bottom: var(--los-space-2); }
+.los-lede { font-size: var(--los-text-lg); color: var(--los-text-muted); max-width: var(--los-measure); }
+.los-muted { color: var(--los-text-muted); }
+
+/* Objectives & prerequisites */
+.los-objectives { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--los-space-2); }
+.los-objectives li { display: flex; gap: var(--los-space-3); align-items: baseline; }
+.los-bloom { flex: none; min-width: 6.5em; font-size: var(--los-text-sm); font-weight: 600; color: var(--los-accent); }
+
+/* Callouts: key insight, worked example, misconception, socratic, source */
+.los-callout { border-left: 3px solid var(--los-border-strong); padding: var(--los-space-2) 0 var(--los-space-2) var(--los-space-5); }
+.los-callout > :last-child { margin-bottom: 0; }
+.los-callout-title { display: block; font-size: var(--los-text-sm); font-weight: 650; margin-bottom: var(--los-space-2); }
+.los-key-insight { border-color: var(--los-accent); }
+.los-key-insight .los-callout-title { color: var(--los-accent); }
+.los-key-insight .los-callout-title::before { content: "Key insight: "; }
+.los-misconception { border-color: var(--los-warning); background: var(--los-warning-soft); border-radius: 0 var(--los-radius) var(--los-radius) 0; padding: var(--los-space-4) var(--los-space-5); }
+.los-misconception .los-callout-title { color: var(--los-warning); }
+.los-misconception .los-callout-title::before { content: "⚠ Common misconception: "; }
+.los-socratic { border-color: var(--los-info); }
+.los-socratic .los-callout-title { color: var(--los-info); }
+.los-socratic .los-callout-title::before { content: "Think about it: "; }
+.los-worked-example { background: var(--los-surface); border: var(--los-border-width) solid var(--los-border); border-radius: var(--los-radius-lg);
+                      padding: var(--los-space-5); }
+.los-worked-example ol { padding-left: var(--los-space-5); }
+.los-worked-example .los-callout-title::before { content: "Worked example: "; }
+
+.los-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--los-space-4); }
+.los-compare > div { border: var(--los-border-width) solid var(--los-border); border-radius: var(--los-radius); padding: var(--los-space-4); }
+
+/* Figures, diagrams, simulations */
+.los-figure { margin: 0; }
+.los-figure svg, .los-figure canvas { width: 100%; height: auto; display: block; }
+.los-figure figcaption { font-size: var(--los-text-sm); color: var(--los-text-muted); margin-top: var(--los-space-2); }
+.los-diagram { background: var(--los-surface); border-radius: var(--los-radius-lg); padding: var(--los-space-4); }
+.los-diagram .node { fill: var(--los-diagram-node); stroke: var(--los-diagram-node-stroke); stroke-width: 1.5; }
+.los-diagram .edge { stroke: var(--los-diagram-edge); stroke-width: 1.5; fill: none; }
+.los-diagram .flow { stroke: var(--los-diagram-flow); stroke-width: 2.5; fill: none; }
+.los-diagram .fault { stroke: var(--los-diagram-fault); stroke-width: 2.5; stroke-dasharray: 6 4; fill: none; }
+.los-diagram .focus { stroke: var(--los-diagram-focus); stroke-width: 2.5; }
+.los-diagram text { fill: var(--los-text); font-family: var(--los-font-sans); font-size: 13px; }
+.los-diagram .label-muted { fill: var(--los-text-muted); }
+
+.los-sim-controls { display: flex; flex-wrap: wrap; gap: var(--los-space-3); align-items: center; margin: var(--los-space-4) 0; }
+.los-sim-controls label { display: inline-flex; gap: var(--los-space-2); align-items: center; font-size: var(--los-text-sm); }
+.los-sim-readout { font-family: var(--los-font-mono); font-size: var(--los-text-sm); background: var(--los-surface);
+                   border-radius: var(--los-radius); padding: var(--los-space-3) var(--los-space-4); }
+
+/* Activities: quiz, prediction, feynman, reflection, practice */
+.los-activity { border: var(--los-border-width) solid var(--los-border); border-radius: var(--los-radius-lg); padding: var(--los-space-5);
+                background: var(--los-elevated); box-shadow: var(--los-shadow-sm); }
+.los-activity > legend, .los-activity-title { font-weight: 650; font-size: var(--los-text-base); padding: 0; margin-bottom: var(--los-space-3); display: block; }
+.los-activity-kind { display: block; font-size: var(--los-text-sm); font-weight: 500; color: var(--los-text-muted); margin-bottom: var(--los-space-1); }
+.los-choices { display: grid; gap: var(--los-space-2); margin: var(--los-space-3) 0; padding: 0; list-style: none; border: 0; }
+.los-choices label { display: flex; gap: var(--los-space-3); align-items: flex-start; padding: var(--los-space-3) var(--los-space-4);
+                     border: var(--los-border-width) solid var(--los-border); border-radius: var(--los-radius); cursor: pointer;
+                     transition: border-color var(--los-duration-fast) var(--los-ease); }
+.los-choices label:hover { border-color: var(--los-border-strong); }
+.los-choices input { margin-top: 0.3em; accent-color: var(--los-accent); }
+.los-choices label:has(input:checked) { border-color: var(--los-accent); background: var(--los-accent-soft); }
+
+textarea, input[type="text"], select {
+  width: 100%; font: inherit; color: var(--los-text); background: var(--los-bg); border: var(--los-border-width) solid var(--los-border-strong);
+  border-radius: var(--los-radius); padding: var(--los-space-3); }
+textarea { min-height: 8rem; resize: vertical; }
+select { width: auto; }
+.los-row { display: flex; flex-wrap: wrap; gap: var(--los-space-3); align-items: center; margin-top: var(--los-space-3); }
+
+button, .los-button {
+  font: inherit; font-weight: 600; font-size: var(--los-text-sm); border-radius: 999px; padding: 9px 18px; cursor: pointer;
+  border: var(--los-border-width) solid var(--los-border-strong); background: var(--los-elevated); color: var(--los-text);
+  transition: background var(--los-duration-fast) var(--los-ease); }
+button:hover { background: var(--los-surface); }
+button[type="submit"], .los-button-primary { background: var(--los-accent); color: var(--los-accent-contrast); border-color: var(--los-accent); }
+button[type="submit"]:hover { filter: brightness(1.05); background: var(--los-accent); }
+button:disabled { opacity: 0.55; cursor: progress; }
+
+:focus-visible { outline: none; box-shadow: var(--los-focus); }
+
+.los-hints { margin: var(--los-space-3) 0 0; padding-left: var(--los-space-5); color: var(--los-text); }
+.los-hints li { margin-bottom: var(--los-space-2); }
+.los-hints li::marker { content: "Hint " attr(data-level) ": "; font-weight: 600; color: var(--los-info); }
+
+.los-feedback { margin-top: var(--los-space-3); font-size: var(--los-text-sm); }
+.los-feedback:empty { display: none; }
+.los-feedback[data-outcome] { border-radius: var(--los-radius); padding: var(--los-space-3) var(--los-space-4); }
+.los-feedback-title { font-weight: 700; margin-bottom: var(--los-space-1); }
+.los-feedback[data-outcome="met"] { background: var(--los-success-soft); }
+.los-feedback[data-outcome="met"] .los-feedback-title { color: var(--los-success); }
+.los-feedback[data-outcome="met"] .los-feedback-title::before { content: "✓ "; }
+.los-feedback[data-outcome="partially_met"] { background: var(--los-warning-soft); }
+.los-feedback[data-outcome="partially_met"] .los-feedback-title::before { content: "◐ "; }
+.los-feedback[data-outcome="not_met"] { background: var(--los-neutral-soft); }
+.los-feedback[data-outcome="not_met"] .los-feedback-title::before { content: "↻ "; }
+.los-feedback[data-outcome="error"] { background: var(--los-danger-soft); color: var(--los-danger); }
+
+.los-summary { background: var(--los-surface); border-radius: var(--los-radius-lg); padding: var(--los-space-5); }
+.los-summary ul { margin: 0; padding-left: var(--los-space-5); }
+
+.los-sources { font-size: var(--los-text-sm); color: var(--los-text-muted); border-top: var(--los-border-width) solid var(--los-border); padding-top: var(--los-space-4); }
+.los-sources ol { padding-left: var(--los-space-5); }
+
+.los-status {
+  position: fixed; right: var(--los-space-4); bottom: var(--los-space-4); max-width: min(420px, calc(100vw - 32px));
+  font-size: var(--los-text-xs); padding: 6px 12px; border-radius: 999px; background: var(--los-elevated);
+  border: var(--los-border-width) solid var(--los-border); box-shadow: var(--los-shadow); color: var(--los-text-muted); }
+.los-status::before { content: "● "; }
+.los-status[data-state="ok"]::before { color: var(--los-success); content: "✓ "; }
+.los-status[data-state="pending"]::before { color: var(--los-warning); content: "◌ "; }
+.los-status[data-state="error"], .los-status[data-state="offline"] { color: var(--los-danger); }
+.los-status[data-state="error"]::before, .los-status[data-state="offline"]::before { content: "! "; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .los-lesson { padding: var(--los-space-6) var(--los-space-4) var(--los-space-8); }
+  h1 { font-size: var(--los-text-2xl); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

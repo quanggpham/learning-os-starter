@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "assessments": [
+    {
+      "id": "network-isolation-checkpoints",
+      "version": 1,
+      "title": "Lesson checkpoints",
+      "mode": "checkpoint",
+      "items": [
+        {
+          "id": "q-localhost",
+          "type": "multiple_choice",
+          "objective_id": "understand-isolation",
+          "prompt": "Inside the container web, a program connects to localhost:5432. Where does that connection go?",
+          "choices": [
+            {"id": "a", "text": "To the db container, because both are on the same network"},
+            {"id": "b", "text": "To the host machine"},
+            {"id": "c", "text": "To port 5432 inside web's own network namespace"},
+            {"id": "d", "text": "To every container that listens on 5432"}
+          ],
+          "answer": "c",
+          "choice_feedback": {
+            "a": "Sharing a network lets web reach db by db's name or IP, but localhost still means web itself.",
+            "b": "A common mix-up: the container has its own loopback interface, separate from the host's.",
+            "d": "A TCP connection goes to exactly one address; localhost is a single, local address."
+          },
+          "hints": [
+            "Think about which network interfaces exist inside a network namespace.",
+            "Every network namespace gets its own loopback interface.",
+            "localhost resolves to the loopback address of the namespace the program runs in."
+          ],
+          "explanation": "Each container has its own network namespace, including its own loopback interface. localhost inside web is web itself, so the connection only succeeds if something inside web listens on 5432."
+        },
+        {
+          "id": "q-two-port-80",
+          "type": "true_false",
+          "objective_id": "understand-isolation",
+          "prompt": "Two containers can both listen on port 80 at the same time without a conflict.",
+          "answer": true,
+          "hints": ["Ports belong to a network namespace.", "How many network namespaces are involved here?"],
+          "explanation": "True. Each container's port space is separate. A conflict appears only when both try to publish to the same host port."
+        },
+        {
+          "id": "p-default-dns",
+          "type": "prediction",
+          "objective_id": "explain-name-resolution",
+          "prompt": "web and db are attached only to Docker's default bridge network. Predict: will web reach db using the name db?",
+          "choices": [
+            {"id": "yes", "text": "Yes, the name resolves"},
+            {"id": "no", "text": "No, only the IP address works"}
+          ],
+          "answer": "no",
+          "explanation": "On the default bridge, containers reach each other only by IP (unless the legacy --link option is used). Automatic name resolution is a feature of user-defined bridge networks."
+        },
+        {
+          "id": "x-dns-explain",
+          "type": "open_explanation",
+          "objective_id": "explain-name-resolution",
+          "prompt": "After exploring the simulation: explain in your own words why the name db resolved in one configuration and not in another.",
+          "rubric_id": "r-dns-explain"
+        },
+        {
+          "id": "f-namespace",
+          "type": "feynman",
+          "objective_id": "understand-isolation",
+          "prompt": "Explain to a friend who has never used containers what a network namespace isolates, and why localhost inside a container is not the host. Avoid jargon you do not explain.",
+          "rubric_id": "r-namespace"
+        }
+      ]
+    },
+    {
+      "id": "network-isolation-final",
+      "version": 1,
+      "title": "Show what you can do: network isolation",
+      "mode": "summative",
+      "instructions": "Answer without notes. Feedback appears after you submit all answers.",
+      "items": [
+        {
+          "id": "s-user-defined",
+          "type": "multiple_select",
+          "objective_id": "explain-name-resolution",
+          "prompt": "Select every statement that is true for containers attached to the same user-defined bridge network.",
+          "choices": [
+            {"id": "a", "text": "They can reach each other by container name"},
+            {"id": "b", "text": "They are isolated from containers on other user-defined networks unless also connected to them"},
+            {"id": "c", "text": "All their ports are published on the host automatically"},
+            {"id": "d", "text": "EXPOSE in their Dockerfiles publishes ports on the host"}
+          ],
+          "answer": ["a", "b"],
+          "explanation": "User-defined bridges give name resolution and isolation. Publishing to the host needs -p/--publish; EXPOSE is documentation only."
+        },
+        {
+          "id": "s-publish-flag",
+          "type": "short_answer",
+          "objective_id": "recall-port-publishing",
+          "prompt": "Write the docker run option that makes container port 80 reachable on host port 8080.",
+          "answer": ["-p 8080:80", "--publish 8080:80", "-p 8080:80/tcp", "--publish=8080:80"],
+          "explanation": "-p 8080:80 (host port first, then container port)."
+        },
+        {
+          "id": "s-transfer-localhost",
+          "type": "scenario",
+          "objective_id": "understand-isolation",
+          "transfer": true,
+          "prompt": "A colleague runs PostgreSQL in one container and an app in another. The app is configured with DATABASE_HOST=localhost and cannot connect. Explain what is happening in terms of network namespaces.",
+          "rubric_id": "r-namespace"
+        }
+      ]
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "r-namespace",
+      "version": 1,
+      "objective_id": "understand-isolation",
+      "expected_evidence": [
+        "States that a container has its own network namespace with its own interfaces, ports and loopback",
+        "Concludes that localhost refers to the container itself, not the host or other containers"
+      ],
+      "criteria": [
+        {"id": "isolation", "description": "Identifies what is isolated (interfaces, loopback, port space, routes)."},
+        {"id": "localhost", "description": "Correctly explains the meaning of localhost inside a container."},
+        {"id": "own-words", "description": "Uses own words; jargon is explained; an analogy, if used, is accurate about its limits."}
+      ],
+      "acceptable_alternatives": ["Describes the container as having its own network stack or virtual network card, with the same consequence"],
+      "common_misconceptions": [
+        "localhost inside a container is the host machine",
+        "being on the same network makes localhost point to other containers"
+      ],
+      "partial_achievement": "Says containers are isolated but does not connect it to what localhost means, or vice versa.",
+      "independence_requirements": "Met independently only if produced without hints for this item.",
+      "limitations": "Judges conceptual understanding from text; does not show the learner can configure networks."
+    },
+    {
+      "id": "r-dns-explain",
+      "version": 1,
+      "objective_id": "explain-name-resolution",
+      "expected_evidence": [
+        "Names user-defined bridge networks as providing automatic name resolution",
+        "States that on the default bridge containers reach each other only by IP"
+      ],
+      "criteria": [
+        {"id": "mechanism", "description": "Attributes name resolution to the network type (Docker's embedded DNS on user-defined networks)."},
+        {"id": "contrast", "description": "Correctly contrasts the default bridge."},
+        {"id": "membership", "description": "Notes both containers must be on the same network to communicate."}
+      ],
+      "acceptable_alternatives": ["Mentions --link as the legacy way to get names on the default bridge"],
+      "common_misconceptions": ["Names always resolve once containers can reach each other by IP", "EXPOSE is required for name resolution"],
+      "partial_achievement": "States the observed difference without a mechanism.",
+      "independence_requirements": "Independent if no hints were requested for this item.",
+      "limitations": "Explanation only; configuration skill is assessed in the troubleshooting lesson."
+    }
+  ]
+}

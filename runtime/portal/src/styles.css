@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "../../sdk/src/tokens.css";
+
+/* Tailwind utilities read the shared design tokens, so portal and lessons stay one system. */
+@theme inline {
+  --font-sans: var(--los-font-sans);
+  --font-mono: var(--los-font-mono);
+  --color-bg: var(--los-bg);
+  --color-surface: var(--los-surface);
+  --color-elevated: var(--los-elevated);
+  --color-ink: var(--los-text);
+  --color-muted: var(--los-text-muted);
+  --color-line: var(--los-border);
+  --color-line-strong: var(--los-border-strong);
+  --color-accent: var(--los-accent);
+  --color-accent-soft: var(--los-accent-soft);
+  --color-accent-contrast: var(--los-accent-contrast);
+  --color-success: var(--los-success);
+  --color-success-soft: var(--los-success-soft);
+  --color-warning: var(--los-warning);
+  --color-warning-soft: var(--los-warning-soft);
+  --color-danger: var(--los-danger);
+  --color-danger-soft: var(--los-danger-soft);
+  --color-info: var(--los-info);
+  --color-info-soft: var(--los-info-soft);
+  --color-neutral-soft: var(--los-neutral-soft);
+  --radius-sm: var(--los-radius-sm);
+  --radius-md: var(--los-radius);
+  --radius-lg: var(--los-radius-lg);
+}
+
+html { background: var(--los-bg); }
+body {
+  margin: 0;
+  font-family: var(--los-font-sans);
+  font-size: var(--los-text-base);
+  line-height: var(--los-leading);
+  color: var(--los-text);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: none; box-shadow: var(--los-focus); border-radius: 4px; }
+main:focus-visible { box-shadow: none; } /* focus moves here on navigation for screen readers; no ring */
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.prose-los { max-width: 68ch; }
+.prose-los h1 { font-size: var(--los-text-xl); font-weight: 650; margin: 1.5em 0 0.5em; }
+.prose-los h2 { font-size: var(--los-text-lg); font-weight: 650; margin: 1.6em 0 0.5em; }
+.prose-los h3 { font-weight: 600; margin: 1.2em 0 0.4em; }
+.prose-los p, .prose-los ul, .prose-los ol, .prose-los table, .prose-los pre { margin: 0 0 1em; }
+.prose-los ul, .prose-los ol { padding-left: 1.4em; list-style: revert; }
+.prose-los a { color: var(--los-accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-los code { font-family: var(--los-font-mono); font-size: 0.9em; background: var(--los-neutral-soft); padding: 1px 5px; border-radius: 5px; }
+.prose-los pre { background: var(--los-surface); border: 1px solid var(--los-border); border-radius: var(--los-radius); padding: 14px 16px; overflow-x: auto; }
+.prose-los pre code { background: none; padding: 0; }
+.prose-los table { border-collapse: collapse; font-size: var(--los-text-sm); }
+.prose-los th, .prose-los td { border-bottom: 1px solid var(--los-border); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; }
+
+.field { display: block; width: 100%; background: var(--los-bg); border: 1px solid var(--los-border-strong); border-radius: var(--los-radius); padding: 9px 12px; }
+textarea.field { min-height: 7rem; resize: vertical; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: var(--los-text-sm);
+       border: 1px solid var(--los-border-strong); background: var(--los-elevated); cursor: pointer; }
+.btn:hover { background: var(--los-surface); }
+.btn:disabled { opacity: 0.55; cursor: progress; }
+.btn-primary { background: var(--los-accent); border-color: var(--los-accent); color: var(--los-accent-contrast); }
+.btn-primary:hover { background: var(--los-accent); filter: brightness(1.06); }
+.btn-danger { color: var(--los-danger); border-color: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

@@ -1,0 +1,45 @@
+schema_version: 1
+id: sourcing-1789
+title: Sourcing a document from 1789
+version: 1
+module: sourcing
+description: Who wrote the Declaration of the Rights of Man and of the Citizen, when, for whom and why, and what that tells you before you read a word of it.
+prerequisites: []
+objectives:
+  - id: recall-primary-secondary
+    concept_id: primary-source
+    bloom: remember
+    knowledge_type: factual
+    description: Recall the difference between a primary and a secondary source.
+  - id: source-a-document
+    concept_id: sourcing
+    bloom: apply
+    knowledge_type: procedural
+    description: Identify the author, date, audience and purpose of a document and say what perspective they suggest.
+  - id: contextualize-1789
+    concept_id: contextualization
+    bloom: understand
+    knowledge_type: conceptual
+    description: Explain how the events of summer 1789 shape what the Declaration says and leaves out.
+estimated_minutes: 40
+artifacts:
+  - type: interactive_lesson
+    path: lesson.html
+    title: Sourcing 1789 (interactive)
+  - type: notes
+    path: notes.md
+  - type: assessment
+    path: assessment.json
+  - type: flashcards
+    path: flashcards.json
+sources:
+  - url: https://avalon.law.yale.edu/18th_century/rightsof.asp
+    title: Declaration of the Rights of Man - 1789 (The Avalon Project, Yale Law School)
+    type: primary_source
+    accessed: "2026-12-03"
+  - title: "Wineburg, S. S. (1991). Historical problem solving: A study of the cognitive processes used in the evaluation of documentary and pictorial evidence. Journal of Educational Psychology, 83(1), 73-87."
+    type: peer_reviewed
+    note: Source of the sourcing, contextualization and corroboration heuristics.
+limitations: >-
+  Uses an English translation; translation choices matter for close reading. The timeline lists only the events
+  needed for this lesson and leaves out the provinces, the economic crisis and debates within the Assembly.

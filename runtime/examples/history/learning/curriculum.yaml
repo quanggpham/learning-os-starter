@@ -1,0 +1,36 @@
+schema_version: 1
+id: history-primary-sources
+title: Reading primary sources
+domain: History
+description: The core heuristics historians use to read documents, practised on 1789 and on a fictional archive.
+goals:
+  - id: judge-sources
+    description: Judge how trustworthy a document is for a specific question, and justify the judgement.
+    target_bloom: evaluate
+modules:
+  - id: sourcing
+    title: Sourcing and context
+    lessons: [sourcing-1789]
+  - id: corroboration
+    title: Corroboration
+    lessons: [corroborating-accounts]
+concepts:
+  - id: primary-source
+    title: Primary source
+    module: sourcing
+    definition: A document or object created during the period under study by someone involved in or close to the events. Its value depends on the question asked of it.
+  - id: sourcing
+    title: Sourcing
+    module: sourcing
+    definition: Asking who made a document, when, for whom and why, before reading its content, and using those answers to judge its perspective.
+    prerequisites: [primary-source]
+  - id: contextualization
+    title: Contextualization
+    module: sourcing
+    definition: Placing a document in the events, ideas and conditions of its time to understand what it meant then.
+    prerequisites: [primary-source]
+  - id: corroboration
+    title: Corroboration
+    module: corroboration
+    definition: Comparing several sources on the same question to find where they agree, where they conflict, and why.
+    prerequisites: [sourcing, contextualization]

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "assessments": [
+    {
+      "id": "harlow-archive",
+      "version": 1,
+      "title": "Practice: the Harlow Bridge archive (fictional)",
+      "mode": "practice",
+      "instructions": "Read practice/README.md. All documents are fictional. Source each document, compare them, then answer.",
+      "success_criteria": [
+        "Each document is sourced before it is used",
+        "Conflicts are explained, not just listed",
+        "The claim states a level of confidence and what would change it"
+      ],
+      "items": [
+        {
+          "id": "harlow-independence",
+          "type": "multiple_choice",
+          "objective_id": "corroborate-accounts",
+          "prompt": "Document C (the newspaper) agrees with Document A (the mill owner). How much does that agreement add?",
+          "choices": [
+            {"id": "a", "text": "A lot: two sources now agree"},
+            {"id": "b", "text": "Little: C relies on unnamed 'respectable persons' and is funded by Crane, so it is not independent"},
+            {"id": "c", "text": "Nothing at all: newspapers are never evidence"}
+          ],
+          "answer": "b",
+          "choice_feedback": {
+            "a": "Agreement counts only between independent sources. Look at who funds the relief appeal C mentions.",
+            "c": "Newspapers can be good evidence; this one has a declared conflict of interest on this question."
+          },
+          "hints": ["Who does C say it heard this from?", "What connection between Crane and the newspaper does C mention?"],
+          "explanation": "C does not report an independent observation and has a financial tie to Crane, so its agreement with A adds little weight."
+        },
+        {
+          "id": "harlow-analysis",
+          "type": "comparative_analysis",
+          "objective_id": "corroborate-accounts",
+          "prompt": "Compare the four documents on the question: did the sluice-gate decision make the flood worse? Identify the key agreement and the key conflict, and explain the conflict using sourcing.",
+          "hints": [
+            "Start with the timing of the gate opening: which documents give one?",
+            "For each document: how long after the flood was it written, and for whom?",
+            "Is Document D an independent witness, or could it repeat what B's community remembered?"
+          ],
+          "rubric_id": "r-corroborate"
+        }
+      ]
+    },
+    {
+      "id": "corroboration-final",
+      "version": 1,
+      "title": "Final check: corroboration on your own",
+      "mode": "summative",
+      "instructions": "Answer without hints.",
+      "items": [
+        {
+          "id": "final-judgement",
+          "type": "critique",
+          "objective_id": "judge-claim",
+          "prompt": "A classmate writes: 'Three of the four Harlow documents (A, C and D) say different things, so we can never know anything about the flood.' Critique this claim, then state your own claim about the sluice gate with a level of confidence and name one piece of evidence that would change it.",
+          "rubric_id": "r-judge"
+        },
+        {
+          "id": "final-transfer",
+          "type": "scenario",
+          "objective_id": "corroborate-accounts",
+          "transfer": true,
+          "prompt": "Two soldiers' letters describe the same battle: one, written the next day to his mother, says the retreat was orderly; the other, written by an officer in his published memoir 20 years later, says it was a rout. How would you decide which account to weight more, and what third source would you look for?",
+          "rubric_id": "r-corroborate"
+        }
+      ]
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "r-corroborate",
+      "version": 1,
+      "objective_id": "corroborate-accounts",
+      "expected_evidence": [
+        "Sources each account (author, time distance, audience, purpose) before weighing it",
+        "Identifies agreements and conflicts on the question asked",
+        "Explains conflicts with sourcing and recognises when agreement is not independent"
+      ],
+      "criteria": [
+        {"id": "sourcing", "description": "Each account is sourced, including time distance and motive."},
+        {"id": "comparison", "description": "Agreements and conflicts are identified on the actual question."},
+        {"id": "explanation", "description": "Conflicts are explained, not just listed; independence of sources is considered."}
+      ],
+      "acceptable_alternatives": ["Weights the later account more if a convincing reason is given (for example access to records the first writer lacked)"],
+      "common_misconceptions": ["The source closest in time is always right", "More sources saying the same thing is always stronger", "An interested source must be lying"],
+      "partial_achievement": "Lists differences without explaining them, or sources documents without comparing them.",
+      "independence_requirements": "Met independently only if produced without hints for this item.",
+      "limitations": "Practised on a designed archive with clear conflicts."
+    },
+    {
+      "id": "r-judge",
+      "version": 1,
+      "objective_id": "judge-claim",
+      "expected_evidence": [
+        "Rejects 'we can never know' and explains that conflict can be reasoned about",
+        "States a claim with an explicit level of confidence",
+        "Names specific evidence that would raise or lower that confidence"
+      ],
+      "criteria": [
+        {"id": "critique", "description": "Identifies the flaw in the classmate's reasoning (for example, A, C and D are not equally independent or credible)."},
+        {"id": "calibrated-claim", "description": "Makes a claim whose confidence matches the evidence."},
+        {"id": "revisability", "description": "Names concrete evidence that would change the judgement."}
+      ],
+      "acceptable_alternatives": ["Concludes the evidence is too weak for a firm claim, if the reasons are specific"],
+      "common_misconceptions": ["Certainty is required before making any claim", "All sources are equally biased so none counts"],
+      "partial_achievement": "A sound critique without a calibrated own claim, or vice versa.",
+      "independence_requirements": "Met independently only if produced without hints during the final check.",
+      "limitations": "Judges reasoning about a small fictional archive."
+    }
+  ]
+}

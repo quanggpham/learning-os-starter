@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "learning-os"
+version = "1.0.0"
+description = "Learning OS Starter runtime: local API, learner memory, assessment and review."
+requires-python = ">=3.11"
+# Pinned for reproducible installs (checked against PyPI on 2026-12-03).
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.40.0",
+    "pydantic==2.14.4",
+    "PyYAML==6.0.4",
+    "fsrs==6.3.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "httpx==0.29.0"]
+
+[project.scripts]
+los = "learning_os.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["learning_os*"]
+
+[tool.setuptools.package-data]
+learning_os = ["migrations/*.sql"]

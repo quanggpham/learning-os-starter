@@ -1,0 +1,34 @@
+schema_version: 1
+id: music-scales-intervals
+title: Scales and intervals
+domain: Music theory
+description: The building blocks of Western tonal harmony, learned on a keyboard you can play.
+goals:
+  - id: build-scales
+    description: Build any major scale and name the intervals between its notes without a chart.
+    target_bloom: apply
+modules:
+  - id: scales
+    title: Scales
+    lessons: [major-scale]
+  - id: intervals
+    title: Intervals
+    lessons: [naming-intervals]
+concepts:
+  - id: half-whole-steps
+    title: Half and whole steps
+    module: scales
+    definition: A half step (semitone) is the distance between adjacent keys on a keyboard; a whole step is two half steps.
+  - id: major-scale
+    title: Major scale
+    module: scales
+    definition: A seven-note scale with the step pattern whole, whole, half, whole, whole, whole, half from the tonic.
+    prerequisites: [half-whole-steps]
+  - id: interval
+    title: Interval
+    module: intervals
+    definition: The distance between two pitches, named by a number (counting letter names) and a quality (major, minor, perfect, augmented, diminished).
+    prerequisites: [half-whole-steps]
+    related:
+      - target: major-scale
+        type: applies_to

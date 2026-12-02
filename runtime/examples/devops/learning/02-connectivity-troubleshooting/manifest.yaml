@@ -1,0 +1,40 @@
+schema_version: 1
+id: connectivity-troubleshooting
+title: Troubleshooting container connectivity
+version: 1
+module: troubleshooting
+description: Configure services to share a network, then diagnose a broken multi-container setup from its symptoms.
+prerequisites: [network-isolation]
+objectives:
+  - id: configure-shared-network
+    concept_id: user-defined-network
+    bloom: apply
+    knowledge_type: procedural
+    description: Configure two services so they communicate by name over a shared user-defined network.
+  - id: diagnose-connectivity
+    concept_id: connectivity-troubleshooting
+    bloom: analyze
+    knowledge_type: procedural
+    description: Diagnose why one container cannot reach another, distinguishing name, network-membership and address faults.
+estimated_minutes: 50
+artifacts:
+  - type: notes
+    path: notes.md
+  - type: practice
+    path: practice/
+    title: Broken compose lab
+  - type: assessment
+    path: assessment.json
+sources:
+  - url: https://docs.docker.com/compose/how-tos/networking/
+    title: Docker docs - Networking in Compose
+    type: official_documentation
+    accessed: "2026-12-03"
+  - url: https://docs.docker.com/engine/network/drivers/bridge/
+    title: Docker docs - Bridge network driver
+    type: official_documentation
+    accessed: "2026-12-03"
+limitations: >-
+  The lab uses Docker Compose with public images; running it is optional and done by you, in your own terminal.
+  The diagnosis method is a teaching heuristic (check name, then network membership, then listening address and port),
+  not an exhaustive procedure.

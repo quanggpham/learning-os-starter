@@ -1,0 +1,43 @@
+schema_version: 1
+id: major-scale
+title: The major scale
+version: 1
+module: scales
+description: Why the major scale sounds the way it does, and how to build it from any starting note.
+prerequisites: []
+objectives:
+  - id: recall-step-pattern
+    concept_id: major-scale
+    bloom: remember
+    knowledge_type: factual
+    description: Recall the whole and half step pattern of the major scale.
+  - id: explain-half-steps
+    concept_id: half-whole-steps
+    bloom: understand
+    knowledge_type: conceptual
+    description: Explain why E to F and B to C are half steps even though both are white keys.
+  - id: build-major-scale
+    concept_id: major-scale
+    bloom: apply
+    knowledge_type: procedural
+    description: Build a major scale from a given tonic, including the necessary sharps or flats.
+estimated_minutes: 30
+artifacts:
+  - type: interactive_lesson
+    path: lesson.html
+    title: The major scale (interactive keyboard)
+  - type: notes
+    path: notes.md
+  - type: assessment
+    path: assessment.json
+  - type: flashcards
+    path: flashcards.json
+sources:
+  - url: https://viva.pressbooks.pub/openmusictheory/
+    title: Open Music Theory, version 2 (Gotham et al.), chapters on scales and scale degrees
+    type: textbook
+    accessed: "2026-12-03"
+    note: Open textbook. The site may refuse automated clients; it opens in a browser.
+limitations: >-
+  Uses twelve-tone equal temperament and note names in English. The keyboard plays simple synthesized tones;
+  timbre and tuning systems are out of scope.

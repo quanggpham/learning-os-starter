@@ -1,0 +1,27 @@
+# --- Learner memory: private by default -------------------------------------------
+memory/*
+!memory/README.md
+# (memory/learning.db, its -wal/-shm files, backups/, .runtime/ tokens and generated Markdown)
+
+# --- Build and tooling ------------------------------------------------------------
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runtime/portal/dist/
+runtime/sdk/dist/
+test-results/
+playwright-report/
+*.egg-info/
+
+# --- Local / secrets --------------------------------------------------------------
+.env
+.env.*
+*.db-journal
+learning-os-export*.zip
+.claude/settings.local.json
+
+# Development records (kept local)
+SPECIFICATION.MD
+IMPLEMENTATION.md

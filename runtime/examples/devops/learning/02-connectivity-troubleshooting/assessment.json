@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "assessments": [
+    {
+      "id": "connectivity-lab",
+      "version": 1,
+      "title": "Lab: the broken compose file",
+      "mode": "practice",
+      "description": "Hands-on diagnosis. Files are in practice/; nothing runs automatically.",
+      "instructions": "Read practice/README.md. Find every fault, explain how you found it, and give a corrected compose.yaml.",
+      "success_criteria": [
+        "Both faults identified, each with the evidence or reasoning that points to it",
+        "Corrected file would make web print OK",
+        "Hypotheses tested in a sensible order"
+      ],
+      "items": [
+        {
+          "id": "lab-diagnosis",
+          "type": "practical",
+          "objective_id": "diagnose-connectivity",
+          "prompt": "Submit your diagnosis: symptoms, hypotheses with what each ruled out, and the corrected compose.yaml.",
+          "hints": [
+            "Start from the URL web uses. What does that host name mean inside web?",
+            "Which networks is each service attached to?",
+            "Two things must change: the address web uses, and which network(s) web joins.",
+            "Change the URL to the service name and put web on the same network as api."
+          ],
+          "rubric_id": "r-lab"
+        },
+        {
+          "id": "lab-order",
+          "type": "multiple_choice",
+          "objective_id": "diagnose-connectivity",
+          "prompt": "curl in web prints 'Could not resolve host: api'. Which check is most informative first?",
+          "choices": [
+            {"id": "a", "text": "Whether api publishes port 8000 with -p"},
+            {"id": "b", "text": "Whether web and api share a user-defined network"},
+            {"id": "c", "text": "Whether api's server listens on 0.0.0.0"},
+            {"id": "d", "text": "Whether the host firewall allows port 8000"}
+          ],
+          "answer": "b",
+          "choice_feedback": {
+            "a": "Publishing matters for host-to-container traffic, not container-to-container on a shared network.",
+            "c": "Listening address matters once the name resolves and the connection is refused; this error happens earlier.",
+            "d": "The failure is a name lookup, which happens before any packet reaches port 8000."
+          },
+          "hints": ["Which layer does 'could not resolve host' come from?"],
+          "explanation": "A resolution failure points at naming and network membership, so check shared networks first."
+        }
+      ]
+    },
+    {
+      "id": "connectivity-final",
+      "version": 1,
+      "title": "Show what you can do: troubleshooting",
+      "mode": "summative",
+      "instructions": "A fresh scenario. Work without notes or hints if you can.",
+      "items": [
+        {
+          "id": "final-configure",
+          "type": "design",
+          "objective_id": "configure-shared-network",
+          "prompt": "Write a compose.yaml where a service 'worker' reaches 'queue' (port 6379) by name, while a third service 'admin' must not be able to reach 'queue'. Explain which line achieves each requirement.",
+          "rubric_id": "r-configure"
+        },
+        {
+          "id": "final-diagnose",
+          "type": "scenario",
+          "objective_id": "diagnose-connectivity",
+          "transfer": true,
+          "prompt": "The name resolves and the IP is reachable, but connections from 'web' to 'api:3000' are refused. api's logs say 'listening on 127.0.0.1:3000'. Diagnose the fault and propose a fix.",
+          "rubric_id": "r-lab"
+        }
+      ]
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "r-lab",
+      "version": 1,
+      "objective_id": "diagnose-connectivity",
+      "expected_evidence": [
+        "Identifies the fault(s) from the symptom rather than by guessing",
+        "Explains the mechanism of each fault (namespace, network membership or bind address)",
+        "Proposes a fix that addresses the cause"
+      ],
+      "criteria": [
+        {"id": "symptom-to-layer", "description": "Uses the symptom to decide which layer to check first."},
+        {"id": "mechanism", "description": "Explains why the fault breaks connectivity."},
+        {"id": "fix", "description": "Fix is correct and minimal."},
+        {"id": "verification", "description": "Says how to verify the fix (e.g. getent hosts, network inspect, re-run)."}
+      ],
+      "acceptable_alternatives": ["Putting all services on one network instead of adding a second network to web",
+                                  "Using the container name instead of the service name when container_name is set"],
+      "common_misconceptions": ["Publishing ports (-p) is needed for container-to-container traffic",
+                                "localhost reaches other services in the same compose project"],
+      "partial_achievement": "Finds one of two faults, or the right fix without a mechanism.",
+      "independence_requirements": "Independent only without hints of level 3 or higher.",
+      "limitations": "Written diagnosis; does not observe the learner operating a live system."
+    },
+    {
+      "id": "r-configure",
+      "version": 1,
+      "objective_id": "configure-shared-network",
+      "expected_evidence": ["A valid compose file with explicit networks", "worker and queue share a network; admin does not share it"],
+      "criteria": [
+        {"id": "valid", "description": "The YAML is a plausible, valid compose file."},
+        {"id": "shared", "description": "worker and queue share a user-defined network and use the name queue."},
+        {"id": "isolated", "description": "admin is not attached to queue's network."},
+        {"id": "explained", "description": "Explains which lines produce each property."}
+      ],
+      "acceptable_alternatives": ["Using network aliases", "Separate frontend/backend networks"],
+      "common_misconceptions": ["Not publishing a port is enough to hide a service from other containers"],
+      "partial_achievement": "Works but isolation of admin is missing or unexplained.",
+      "independence_requirements": "Independent without hints.",
+      "limitations": "Judged by reading the file; not executed."
+    }
+  ]
+}

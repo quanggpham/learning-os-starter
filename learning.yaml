@@ -1,0 +1,11 @@
+# Workspace configuration (committed). Learner-specific state lives in memory/learning.db (not committed).
+schema_version: 1
+framework_version: 1.0.0
+domain:
+  name: ""            # set by `los init --domain ...` (your agent does this during setup)
+  description: ""
+runtime:
+  host: 127.0.0.1     # loopback only; the runtime refuses other bind addresses
+  port: 8765
+evaluation:
+  mode: manual        # open-ended answers wait until you ask your agent to process them

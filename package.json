@@ -1,0 +1,38 @@
+{
+  "name": "learning-os-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Learning OS Starter: portal, lesson SDK and browser tests.",
+  "scripts": {
+    "build": "npm run build:sdk && npm run build:portal",
+    "build:sdk": "vite build --config runtime/sdk/vite.config.ts",
+    "build:portal": "vite build --config runtime/portal/vite.config.ts",
+    "dev:portal": "vite --config runtime/portal/vite.config.ts",
+    "typecheck": "tsc -p runtime/tsconfig.json",
+    "test": "vitest run --config runtime/vitest.config.ts",
+    "test:e2e": "playwright test --config runtime/tests/e2e/playwright.config.ts"
+  },
+  "dependencies": {
+    "markdown-it": "15.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "fake-indexeddb": "6.2.8",
+    "jsdom": "31.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

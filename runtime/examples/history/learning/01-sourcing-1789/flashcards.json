@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {"id": "fc-primary", "concept_id": "primary-source", "objective_id": "recall-primary-secondary",
+     "front": "What makes a source primary?", "back": "It was made during the period studied, by someone involved in or close to the events"},
+    {"id": "fc-sourcing-questions", "concept_id": "sourcing", "objective_id": "source-a-document",
+     "front": "The four sourcing questions", "back": "Who made it, when, for whom, and why"},
+    {"id": "fc-declaration-date", "concept_id": "contextualization", "objective_id": "contextualize-1789",
+     "front": "When was the Declaration of the Rights of Man and of the Citizen adopted?", "back": "26 August 1789"},
+    {"id": "fc-declaration-author", "concept_id": "sourcing", "objective_id": "source-a-document",
+     "front": "Which body adopted the Declaration of the Rights of Man and of the Citizen?", "back": "The National Constituent Assembly"}
+  ]
+}

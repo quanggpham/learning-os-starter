@@ -1,0 +1,44 @@
+schema_version: 1
+id: devops-container-networking
+title: Container networking
+domain: DevOps
+description: From namespace isolation to independent troubleshooting of multi-container connectivity.
+goals:
+  - id: diagnose-independently
+    description: Diagnose and fix container connectivity failures without step-by-step help.
+    target_bloom: analyze
+modules:
+  - id: isolation
+    title: Isolation and naming
+    lessons: [network-isolation]
+  - id: troubleshooting
+    title: Troubleshooting
+    lessons: [connectivity-troubleshooting]
+concepts:
+  - id: network-namespace
+    title: Network namespace
+    module: isolation
+    definition: A Linux kernel isolation unit with its own network interfaces, routing table and port space. A container normally gets its own.
+  - id: port-publishing
+    title: Port publishing
+    module: isolation
+    definition: Mapping a host port to a container port (for example -p 8080:80) so traffic to the host reaches the container. EXPOSE alone does not publish.
+    prerequisites: [network-namespace]
+  - id: container-dns
+    title: Container name resolution
+    module: isolation
+    definition: On a user-defined bridge network Docker's embedded DNS resolves container names and aliases; on the default bridge containers reach each other only by IP.
+    prerequisites: [network-namespace]
+  - id: user-defined-network
+    title: User-defined bridge network
+    module: troubleshooting
+    definition: A bridge network you create; containers attached to the same one can reach each other by name and are isolated from containers on other networks.
+    prerequisites: [container-dns]
+    related:
+      - target: port-publishing
+        type: contrasts_with
+  - id: connectivity-troubleshooting
+    title: Connectivity troubleshooting
+    module: troubleshooting
+    definition: Locating why one service cannot reach another by testing hypotheses layer by layer (name, network membership, listening address, port).
+    prerequisites: [user-defined-network, port-publishing]

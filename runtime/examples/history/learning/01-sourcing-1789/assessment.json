@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "assessments": [
+    {
+      "id": "sourcing-1789-checkpoints",
+      "version": 1,
+      "title": "Lesson checkpoints",
+      "mode": "checkpoint",
+      "items": [
+        {
+          "id": "q-primary",
+          "type": "multiple_choice",
+          "objective_id": "recall-primary-secondary",
+          "prompt": "You are studying the French Revolution. Which of these is a primary source?",
+          "choices": [
+            {"id": "a", "text": "A 2005 history textbook chapter on 1789"},
+            {"id": "b", "text": "A deputy's letter to his wife written in Versailles in June 1789"},
+            {"id": "c", "text": "A documentary that interviews historians"},
+            {"id": "d", "text": "An encyclopedia article on the National Assembly"}
+          ],
+          "answer": "b",
+          "choice_feedback": {
+            "a": "The textbook was written two centuries later from other sources: a secondary source for 1789.",
+            "c": "The documentary interprets the past from today: secondary for 1789.",
+            "d": "Reference works summarise later research: secondary for 1789."
+          },
+          "hints": ["When was each item made?", "A primary source comes from the time and place you are studying."],
+          "explanation": "The letter was written during the events by someone taking part in them. The others are later accounts built from sources like it."
+        },
+        {
+          "id": "q-question-matters",
+          "type": "true_false",
+          "objective_id": "recall-primary-secondary",
+          "prompt": "A 1950s textbook about 1789 can be a primary source.",
+          "answer": true,
+          "hints": ["Primary for which question?", "What could the textbook tell you about the 1950s?"],
+          "explanation": "True. It is secondary for 1789 but primary evidence of how the 1950s taught 1789. Whether a source is primary depends on the question."
+        },
+        {
+          "id": "p-before-reading",
+          "type": "prediction",
+          "objective_id": "source-a-document",
+          "prompt": "Before reading the Declaration: an assembly that has just taken power from an absolute king writes a list of rights. Predict what it will stress most.",
+          "choices": [
+            {"id": "limits", "text": "Limits on arbitrary power and the source of legitimate authority"},
+            {"id": "duties", "text": "The duties citizens owe to the king"},
+            {"id": "economy", "text": "Detailed economic policy"}
+          ],
+          "answer": "limits",
+          "hints": ["What problem did the authors think they had just solved?"],
+          "explanation": "Sourcing predicts the emphasis: authors who had challenged royal power stress that sovereignty resides in the nation (Article 3) and that law, not arbitrary will, binds everyone."
+        },
+        {
+          "id": "x-sourcing",
+          "type": "open_explanation",
+          "objective_id": "source-a-document",
+          "prompt": "Source the Declaration: who wrote it, when, for whom and why? Then say one thing the answers lead you to expect in the text.",
+          "rubric_id": "r-sourcing"
+        },
+        {
+          "id": "f-context",
+          "type": "feynman",
+          "objective_id": "contextualize-1789",
+          "prompt": "Explain to a friend why it matters that the Declaration was adopted in August 1789 and not, say, in 1788. Use at least two events from the timeline.",
+          "rubric_id": "r-context"
+        }
+      ]
+    },
+    {
+      "id": "sourcing-1789-final",
+      "version": 1,
+      "title": "Final check: sourcing on your own",
+      "mode": "summative",
+      "instructions": "Answer without hints. Written answers are evaluated against the rubrics shown on this page.",
+      "success_criteria": ["Uses all four sourcing questions", "Connects the source information to a claim about the text"],
+      "items": [
+        {
+          "id": "s-sourcing-questions",
+          "type": "multiple_select",
+          "objective_id": "source-a-document",
+          "prompt": "Which questions belong to sourcing a document? Select all that apply.",
+          "choices": [
+            {"id": "who", "text": "Who made it?"},
+            {"id": "when", "text": "When was it made?"},
+            {"id": "true", "text": "Is everything in it true?"},
+            {"id": "audience", "text": "Who was it made for?"},
+            {"id": "why", "text": "Why was it made?"}
+          ],
+          "answer": ["who", "when", "audience", "why"],
+          "explanation": "Sourcing asks who, when, for whom and why. Whether the content is true is judged later, partly by corroboration."
+        },
+        {
+          "id": "s-date",
+          "type": "short_answer",
+          "objective_id": "contextualize-1789",
+          "prompt": "In which month of 1789 was the Declaration adopted?",
+          "answer": ["August", "Aug", "08"],
+          "explanation": "26 August 1789."
+        },
+        {
+          "id": "s-transfer",
+          "type": "scenario",
+          "objective_id": "source-a-document",
+          "transfer": true,
+          "prompt": "A pamphlet printed in Paris in 1790 by a noble who left France praises the old monarchy and claims the Revolution brought only chaos. Source it, and say for which question it would be good evidence and for which it would be weak evidence.",
+          "rubric_id": "r-transfer"
+        }
+      ]
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "r-sourcing",
+      "version": 1,
+      "objective_id": "source-a-document",
+      "expected_evidence": [
+        "Names the National (Constituent) Assembly as author and August 1789 as date",
+        "Names an audience (the nation, the King, Europe) and a purpose (found a constitution, justify the break with the old order)",
+        "Draws one expectation about the content from these answers"
+      ],
+      "criteria": [
+        {"id": "facts", "description": "Author and date are correct."},
+        {"id": "audience-purpose", "description": "Audience and purpose are plausible and specific."},
+        {"id": "inference", "description": "Uses the sourcing answers to predict or explain something in the text."}
+      ],
+      "acceptable_alternatives": ["Names the deputies of the Third Estate and their allies as authors, with the same reasoning"],
+      "common_misconceptions": ["The Declaration was written by the King", "Treats the document as a neutral statement of facts"],
+      "partial_achievement": "Correct facts without an inference, or an inference with a wrong author or date.",
+      "independence_requirements": "Met independently only if produced without hints for this item.",
+      "limitations": "Judges the sourcing routine, not depth of knowledge of the period."
+    },
+    {
+      "id": "r-context",
+      "version": 1,
+      "objective_id": "contextualize-1789",
+      "expected_evidence": [
+        "Uses at least two dated events of 1789 (for example the Tennis Court Oath, the fall of the Bastille, the night of 4 August)",
+        "Explains how they shaped the Declaration's purpose or content"
+      ],
+      "criteria": [
+        {"id": "events", "description": "At least two relevant events, correctly ordered."},
+        {"id": "link", "description": "A causal or explanatory link from events to the document."},
+        {"id": "own-words", "description": "Clear to a non-specialist."}
+      ],
+      "acceptable_alternatives": ["Uses the financial crisis and the calling of the Estates-General as context, if linked to the document"],
+      "common_misconceptions": ["The Declaration came before the fall of the Bastille", "Equal rights meant equal rights for everyone, including women and enslaved people, in the authors' intent"],
+      "partial_achievement": "Lists events without linking them to the document.",
+      "independence_requirements": "Met independently only if produced without hints for this item.",
+      "limitations": "Two events are a minimum; the full context is much wider."
+    },
+    {
+      "id": "r-transfer",
+      "version": 1,
+      "objective_id": "source-a-document",
+      "expected_evidence": [
+        "Identifies author (emigre noble), date (1790), place and likely purpose (defend the old order, persuade readers)",
+        "Good evidence for: what opponents of the Revolution believed or argued",
+        "Weak evidence for: what actually happened in France in 1789-1790"
+      ],
+      "criteria": [
+        {"id": "sourcing", "description": "All four sourcing questions are addressed."},
+        {"id": "fit", "description": "Distinguishes questions the source answers well from ones it answers poorly."},
+        {"id": "reason", "description": "The distinction is justified from the sourcing."}
+      ],
+      "acceptable_alternatives": ["Argues it is good evidence of conditions for nobles specifically, if justified"],
+      "common_misconceptions": ["A biased source is useless", "A source from the time is automatically reliable"],
+      "partial_achievement": "Sources the pamphlet but treats it as simply reliable or simply useless.",
+      "independence_requirements": "Met independently only if produced without hints during the final check.",
+      "limitations": "Uses a described, not a real, pamphlet."
+    }
+  ]
+}
