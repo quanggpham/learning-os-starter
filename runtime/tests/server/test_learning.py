@@ -316,3 +316,12 @@ def test_misconception_reopens_when_observed_again(conn):
     conn.execute("UPDATE misconceptions SET status='resolved'")
     m = learning.record_misconception(conn, "network-namespace", "localhost is the host")
     assert m["status"] == "open" and m["history"][-1]["kind"] == "reopened"
+
+
+def test_session_cannot_use_another_lessons_assessment(conn):
+    sid = lesson_session(conn)  # network-isolation
+    other = "connectivity-final"  # belongs to connectivity-troubleshooting
+    hint = send(conn, "hint_requested", sid, "final-diagnose", hint_level=5, assessment_id=other, explicit_request=True)
+    assert hint["status"] == "rejected"
+    answer = send(conn, "quiz_answered", sid, "final-diagnose", answer="x", assessment_id=other)
+    assert answer["result"]["graded"] is False and "evaluation_id" not in answer["result"]

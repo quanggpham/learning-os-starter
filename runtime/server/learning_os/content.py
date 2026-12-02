@@ -344,6 +344,11 @@ def assessment_definition(conn, assessment_id: str, version: int | None = None) 
 
 def find_item(conn, lesson_id: str | None, question_id: str, assessment_id: str | None = None):
     """Locate an item by id: explicit assessment first, else any current assessment of the lesson."""
+    if assessment_id and lesson_id:
+        # A lesson's session may only use that lesson's assessments (same rule as start_attempt).
+        owner = conn.execute("SELECT lesson_id FROM assessments WHERE id=?", (assessment_id,)).fetchone()
+        if not owner or owner[0] != lesson_id:
+            return None, None
     candidates = [assessment_id] if assessment_id else [
         r["id"] for r in rows(conn.execute("SELECT id FROM assessments WHERE lesson_id=? ORDER BY id", (lesson_id,)))]
     for aid in candidates:
