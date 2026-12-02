@@ -70,6 +70,9 @@ crosses are not used for learning attempts: a not-yet answer is a normal part of
 - Left text navigation (top bar on small screens), `aria-current` on the active page, a skip link, focus moved to the
   main region on navigation.
 - Content column max 1040px, left aligned. Sections are titled lists separated by hairlines rather than grids of cards.
+- The Curriculum page opens with **Why this plan**: the goals it was built for, success criteria, what is out of
+  scope and what was left out on purpose, with a notice when the requirements changed after the plan was made. Each
+  module shows its one-line rationale.
 - The **Bloom ladder** shows the six levels for a lesson; levels it targets carry their status, others are faint.
 - The **concept map** draws prerequisites left to right by depth (SVG, `role="img"` with a title) and is followed by
   the same information as an accessible list.

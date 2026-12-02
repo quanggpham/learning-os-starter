@@ -8,7 +8,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import review
+import yaml
+
+from . import requirements, review
 from .db import dumps, row, rows, transaction, utcnow
 from .learning import list_misconceptions, list_sessions, mastery, refresh_all_mastery
 
@@ -308,9 +310,22 @@ def context(conn, ws, focus: str | None = None) -> dict:
         "SELECT e.id AS evaluation_id, e.objective_id, e.outcome, e.independent, e.evaluator_type, e.finalized_at,"
         " r.id AS response_id, r.kind FROM evaluations e JOIN responses r ON r.id=e.response_id"
         " WHERE e.status='final' ORDER BY e.finalized_at DESC LIMIT 8"))
+    req = requirements.current(conn)
+    cur_file = ws.learning_dir / "curriculum.yaml"
+    plan_from = (yaml.safe_load(cur_file.read_text(encoding="utf-8")) or {}).get("requirements_version")         if req and cur_file.is_file() else None
     return {
         "generated_at": utcnow(),
         "domain": ws.domain,
+        "requirements": req and {
+            "version": req["version"], "updated_at": req["created_at"], "last_change": req["change_reason"],
+            "target_competencies": [f"{x['id']} ({x['bloom']}): {x['description']}"
+                                    for x in req["spec"]["target_competencies"]],
+            "gaps": [f"{x['id']}: {x['description']}" for x in req["spec"]["gaps"]],
+            "non_goals": req["spec"]["non_goals"],
+            "constraints": req["spec"]["constraints"],
+            "open_questions": req["spec"]["open_questions"],
+            "curriculum_built_from": plan_from,
+        },
         "learner": {"name": l.get("display_name"), "language": l.get("language"), "weekly_minutes": l.get("weekly_minutes"),
                     "intended_outcomes": l.get("intended_outcomes"), "constraints": l.get("constraints_text"),
                     "preferences": l.get("preferences", {}),
@@ -352,6 +367,18 @@ def render_context_md(ctx: dict) -> str:
     lr = ctx["learner"]
     lines += [f"- Domain: {ctx['domain'] or '(not set)'}", f"- Language: {lr['language']}",
               f"- Goals: {'; '.join(lr['goals']) or '(none recorded)'}", ""]
+    rq = ctx["requirements"]
+    if rq:
+        lines += [f"## Learning requirements (v{rq['version']}, full spec: `los requirements show`)", ""]
+        lines += [f"- Target: {t}" for t in rq["target_competencies"]] + [f"- Gap: {g}" for g in rq["gaps"]]
+        lines += [f"- Not in scope: {'; '.join(rq['non_goals'])}"] if rq["non_goals"] else []
+        lines += [f"- Open question: {q}" for q in rq["open_questions"]]
+        if rq["curriculum_built_from"] != rq["version"]:
+            lines.append(f"- **The curriculum was built from requirements v{rq['curriculum_built_from'] or '?'}**: "
+                         "review it against `los requirements history` (curriculum skill, Workflow B).")
+        lines.append("")
+    else:
+        lines += ["## Learning requirements", "", "- Not discovered yet (curriculum skill, Workflow A).", ""]
     f = ctx["focus"]
     if f["lesson"] or f["concept"]:
         target = f["lesson"] or f["concept"]
@@ -420,4 +447,6 @@ def write_memory_files(conn, ws, focus: str | None = None) -> dict:
     (ws.memory_dir / "CONTEXT.md").write_text(render_context_md(ctx), encoding="utf-8")
     (ws.memory_dir / "PROFILE.md").write_text(render_profile_md(conn, ws), encoding="utf-8")
     (ws.memory_dir / "PROGRESS.md").write_text(render_progress_md(conn), encoding="utf-8")
+    (ws.memory_dir / "REQUIREMENTS.md").write_text(BANNER.format(at=ctx["generated_at"])
+                                                   + requirements.render_md(requirements.current(conn)), encoding="utf-8")
     return ctx

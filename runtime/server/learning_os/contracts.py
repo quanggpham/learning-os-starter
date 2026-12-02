@@ -39,6 +39,7 @@ class Concept(Strict):
     description: str = ""
     prerequisites: list[Id] = []
     related: list[Relationship] = []
+    serves: list[Id] = []  # goal / competency / gap ids, when the concept is not traced through its module
 
 
 class Module(Strict):
@@ -46,6 +47,13 @@ class Module(Strict):
     title: str
     description: str = ""
     lessons: list[Id] = []
+    serves: list[Id] = Field(min_length=1)  # what it is for: goal, target competency or knowledge-gap ids
+    rationale: str = ""  # why it is in this learner's plan, in plain words
+
+
+class Exclusion(Strict):
+    topic: str
+    reason: str
 
 
 class Curriculum(Strict):
@@ -54,9 +62,90 @@ class Curriculum(Strict):
     title: str
     domain: str
     description: str = ""
+    requirements_version: int | None = Field(default=None, ge=1)  # the requirements spec this plan was built from
     goals: list[Goal] = []
     modules: list[Module] = []
     concepts: list[Concept] = []
+    excluded: list[Exclusion] = []  # topics deliberately left out, with the reason
+
+
+# ---------------------------------------------------------------- learning requirements (stored in SQLite)
+
+class RequirementGoal(Strict):
+    id: Id
+    description: str = Field(min_length=1)
+    horizon: Literal["short_term", "long_term"] = "short_term"
+    basis: Literal["stated", "inferred"] = "stated"  # inferred goals must be confirmed with the learner
+
+
+class Capability(Strict):
+    description: str = Field(min_length=1)
+    basis: Literal["self_reported", "demonstrated"]
+    evidence: list[str] = []  # response or evaluation ids
+
+    @model_validator(mode="after")
+    def demonstrated_needs_evidence(self):
+        if self.basis == "demonstrated" and not self.evidence:
+            raise ValueError("a demonstrated capability needs evidence ids (responses or evaluations)")
+        return self
+
+
+class Competency(Strict):
+    id: Id
+    description: str = Field(min_length=1)  # observable: "Diagnose why two containers cannot reach each other"
+    bloom: Bloom
+    goal: Id | None = None
+
+
+class Gap(Strict):
+    id: Id
+    description: str = Field(min_length=1)
+    evidence: list[str] = []
+
+
+class Constraints(Strict):
+    weekly_minutes: int | None = Field(default=None, ge=0, le=10080)
+    deadline: str | None = None  # ISO date
+    notes: list[str] = []  # technical, financial, environmental limits; tools and resources available
+
+
+class Requirements(Strict):
+    schema_version: Literal[1]
+    goals: list[RequirementGoal] = Field(min_length=1)
+    motivation: str = ""
+    current_capabilities: list[Capability] = []
+    target_competencies: list[Competency] = []  # the learning objectives at plan level (with intended Bloom depth)
+    scope: list[str] = []
+    non_goals: list[str] = []
+    constraints: Constraints = Constraints()
+    preferences: list[str] = []  # formats, language, ways of working; say which were stated vs. inferred
+    success_criteria: list[str] = []
+    gaps: list[Gap] = []
+    diagnostic_evidence: list[str] = []
+    assumptions: list[str] = []
+    open_questions: list[str] = []
+
+    @model_validator(mode="after")
+    def unique_ids(self):
+        seen: set[str] = set()
+        for item in [*self.goals, *self.target_competencies, *self.gaps]:
+            if item.id in seen:
+                raise ValueError(f"duplicate id '{item.id}' (goal, competency and gap ids share one namespace)")
+            seen.add(item.id)
+        goals = {g.id for g in self.goals}
+        for c in self.target_competencies:
+            if c.goal and c.goal not in goals:
+                raise ValueError(f"competency '{c.id}' refers to unknown goal '{c.goal}'")
+        return self
+
+    def trace_ids(self) -> set[str]:
+        return {x.id for x in [*self.goals, *self.target_competencies, *self.gaps]}
+
+    def evidence_ids(self) -> set[str]:
+        ids = set(self.diagnostic_evidence)
+        for x in [*self.current_capabilities, *self.gaps]:
+            ids.update(x.evidence)
+        return ids
 
 
 # ---------------------------------------------------------------- lesson manifest

@@ -17,7 +17,7 @@ from learning_os.db import connect, migrate, schema_version
 
 def test_migrations_are_idempotent(opened):
     ws, conn = opened
-    assert schema_version(conn) == 1
+    assert schema_version(conn) == len(db.available_migrations())
     assert migrate(conn) == []
     assert db.integrity_check(conn) == []
 
@@ -35,14 +35,16 @@ def test_new_migration_applies_on_existing_data_and_failures_roll_back(tmp_path,
     send(conn, "quiz_answered", sid, "q-localhost", answer="c")
     mig = tmp_path / "migrations"
     mig.mkdir()
-    shutil.copy(db.MIGRATIONS_DIR / "001_initial.sql", mig)
-    (mig / "002_add_note.sql").write_text("ALTER TABLE sessions ADD COLUMN note TEXT NOT NULL DEFAULT '';\n"
+    for f in db.MIGRATIONS_DIR.glob("*.sql"):
+        shutil.copy(f, mig)
+    base = len(db.available_migrations())
+    (mig / f"{base + 1:03d}_add_note.sql").write_text("ALTER TABLE sessions ADD COLUMN note TEXT NOT NULL DEFAULT '';\n"
                                           "CREATE INDEX idx_sessions_note ON sessions(note);\n", encoding="utf-8")
-    (mig / "003_broken.sql").write_text("ALTER TABLE sessions ADD COLUMN other TEXT;\nTHIS IS NOT SQL;\n", encoding="utf-8")
+    (mig / f"{base + 2:03d}_broken.sql").write_text("ALTER TABLE sessions ADD COLUMN other TEXT;\nTHIS IS NOT SQL;\n", encoding="utf-8")
     monkeypatch.setattr(db, "MIGRATIONS_DIR", mig)
     with pytest.raises(sqlite3.OperationalError):
         migrate(conn)
-    assert schema_version(conn) == 2  # 002 applied, 003 rolled back entirely
+    assert schema_version(conn) == base + 1  # add_note applied, broken one rolled back entirely
     cols = {r[1] for r in conn.execute("PRAGMA table_info(sessions)")}
     assert "note" in cols and "other" not in cols
     assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] >= 2  # data kept

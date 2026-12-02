@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../../portal/src/App";
 import { ItemCard } from "../../portal/src/Item";
-import { conceptStatus } from "../../portal/src/pages/Curriculum";
+import { conceptStatus, WhyThisPlan } from "../../portal/src/pages/Curriculum";
 import { applyTheme } from "../../portal/src/pages/Settings";
 import { Markdown, StatusBadge } from "../../portal/src/ui";
 
@@ -70,6 +70,21 @@ describe("portal", () => {
     expect(conceptStatus(["demonstrated", "developing"])).toBe("developing");
     expect(conceptStatus(["demonstrated_independently", "demonstrated"])).toBe("demonstrated");
     expect(conceptStatus(["demonstrated_independently"])).toBe("demonstrated_independently");
+  });
+
+  it("explains the plan from the learner's requirements and flags a stale plan", () => {
+    const plan = {
+      requirements: { version: 2, goals: ["Run my app in containers"], non_goals: ["Kubernetes"], success_criteria: [], open_questions: [] },
+      built_from: 1, excluded: [{ topic: "Troubleshooting", reason: "Not needed yet" }], modules: {},
+    };
+    render(<WhyThisPlan plan={plan} />);
+    expect(screen.getByText("Run my app in containers")).toBeTruthy();
+    expect(screen.getByText("Kubernetes")).toBeTruthy();
+    expect(screen.getByText(/Troubleshooting/).textContent).toContain("Not needed yet");
+    expect(screen.getByRole("status").textContent).toContain("requirements changed");
+    cleanup();
+    const { container } = render(<WhyThisPlan plan={{ requirements: null, built_from: null, excluded: [], modules: {} }} />);
+    expect(container.textContent).toBe("");
   });
 
   it("renders markdown notes without raw HTML", () => {

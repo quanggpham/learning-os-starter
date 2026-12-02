@@ -11,9 +11,13 @@ modules:
   - id: isolation
     title: Isolation and naming
     lessons: [network-isolation]
+    serves: [diagnose-independently]
+    rationale: Diagnosis needs a correct model of what isolates containers and how they find each other.
   - id: troubleshooting
     title: Troubleshooting
     lessons: [connectivity-troubleshooting]
+    serves: [diagnose-independently]
+    rationale: This is the goal itself, to diagnose and fix connectivity failures independently.
 concepts:
   - id: network-namespace
     title: Network namespace

@@ -11,9 +11,13 @@ modules:
   - id: scales
     title: Scales
     lessons: [major-scale]
+    serves: [build-scales]
+    rationale: Building scales needs the half/whole-step pattern first.
   - id: intervals
     title: Intervals
     lessons: [naming-intervals]
+    serves: [build-scales]
+    rationale: Naming intervals checks the scale knowledge and is needed to read harmony.
 concepts:
   - id: half-whole-steps
     title: Half and whole steps

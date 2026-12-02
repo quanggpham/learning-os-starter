@@ -12,7 +12,9 @@ import sys
 import webbrowser
 from pathlib import Path
 
-from . import __version__, insights, learning, ops, review
+import yaml
+
+from . import __version__, insights, learning, ops, requirements, review
 from .db import rows, transaction
 
 
@@ -165,6 +167,23 @@ def cmd_misconceptions(a, ws, conn):
         out(learning.assign_remediation(conn, a.id, a.remediation))
     elif a.action == "resolve":
         out(learning.resolve_misconception(conn, a.id, a.evaluation, a.note or ""))
+
+
+@with_ws
+def cmd_requirements(a, ws, conn):
+    if a.action == "show":
+        spec = requirements.current(conn)
+        return out(spec) if a.json else print(requirements.render_md(spec))
+    if a.action == "history":
+        return out(requirements.history(conn))
+    if not a.file:
+        raise ValueError("give the spec as JSON or YAML: --file spec.yaml (or --file - for stdin)")
+    text = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
+    saved = requirements.save(conn, yaml.safe_load(text), a.reason or "", origin="agent")
+    report = ops.maybe_sync(ws, conn, force=True)
+    insights.write_memory_files(conn, ws)
+    out({"version": saved["version"], "change_reason": saved["change_reason"],
+         "plan_checks": [w for w in report["errors"] + report["warnings"] if "curriculum" in w or "requirement" in w]})
 
 
 @with_ws
@@ -321,6 +340,12 @@ def main(argv=None):
     s.add_argument("--concept")
     s.set_defaults(fn=cmd_mastery)
 
+    s = sub.add_parser("requirements", help="learning requirements spec: show, history, or set a new version")
+    s.add_argument("action", choices=["show", "history", "set"])
+    s.add_argument("--file", help="spec as YAML or JSON (- for stdin)")
+    s.add_argument("--reason", help="why the requirements changed (required after the first version)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_requirements)
     s = sub.add_parser("session", help="session lifecycle")
     s.add_argument("action", choices=["start", "list", "set", "show"])
     s.add_argument("id", nargs="?")

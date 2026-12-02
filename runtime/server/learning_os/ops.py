@@ -21,9 +21,9 @@ from .db import connect, dumps, integrity_check, migrate, new_id, row, rows, sch
 LEARNER_TABLES = [  # child tables first (foreign keys)
     "misconception_observations", "review_logs", "recommendations", "strategy_notes", "objective_mastery",
     "review_items", "misconceptions", "evaluations", "hints", "responses", "attempts", "events", "sessions",
-    "learning_goals", "learner",
+    "learning_requirements", "learning_goals", "learner",
 ]
-EXPORT_TABLES = ["learner", "learning_goals", "sessions", "events", "attempts", "responses", "hints", "evaluations",
+EXPORT_TABLES = ["learner", "learning_goals", "learning_requirements", "sessions", "events", "attempts", "responses", "hints", "evaluations",
                  "objective_mastery", "misconceptions", "misconception_observations", "review_items", "review_logs",
                  "recommendations", "strategy_notes", "lessons", "lesson_versions", "objectives", "assessments",
                  "assessment_versions", "concepts", "concept_relationships", "modules"]
@@ -239,7 +239,7 @@ def delete_learner_data(ws: Workspace, conn, include_backups: bool = False) -> d
         conn.execute("DELETE FROM sqlite_sequence WHERE name IN ('misconception_observations','recommendations','strategy_notes')")
     conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     conn.execute("VACUUM")  # rewrite the file so deleted pages do not linger
-    for name in ("CONTEXT.md", "PROFILE.md", "PROGRESS.md"):
+    for name in ("CONTEXT.md", "PROFILE.md", "PROGRESS.md", "REQUIREMENTS.md"):
         (ws.memory_dir / name).unlink(missing_ok=True)
     removed = 0
     if include_backups and ws.backups_dir.exists():

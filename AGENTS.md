@@ -34,7 +34,8 @@ the skills in `skills/` hold the detailed workflows. Read `PEDAGOGY.md` when you
 
 | The learner says something like… | Load | Roles involved |
 |---|---|---|
-| "I want to learn X", "make me a plan", "where should I start", "what's next?" (no curriculum yet) | `skills/curriculum` | Curriculum Designer, Researcher |
+| "I want to learn X", "make me a plan", "where should I start", "what's next?" (no curriculum yet) | `skills/curriculum` (discover requirements first) | Curriculum Designer, Researcher |
+| "my goal / deadline / time changed", "I only need…", "skip that", "why am I learning this?" | `skills/curriculum` (refine requirements) | Curriculum Designer, Learning Analyst |
 | "explain", "I don't get…", "why does…", "continue", "let's study" | `skills/teach` | Tutor |
 | "make me a lesson / diagram / simulation / show me" | `skills/design` (+ `research`) | Lesson Designer, Researcher, Critic |
 | "give me exercises / a lab / more practice" | `skills/practice` | Practice Builder |
@@ -66,6 +67,7 @@ not from your teaching conversation.
 ```text
 los context [--focus <lesson|concept>]      # start here: learner, focus, evidence, due reviews, pending, recommendations
 los status | curriculum | mastery [--concept C]
+los requirements show [--json] | history | set --file spec.yaml [--reason "what changed"]   # versioned learning requirements
 los session start --kind conversation [--lesson L] / session set <id> --state paused|completed
 los record --session S --kind feynman|oral|teach_back|answer|practice|reflection --text "<learner verbatim>" [--objective O]
 los pending                                  # open-ended answers waiting for evaluation

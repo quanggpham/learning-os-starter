@@ -13,7 +13,7 @@ export default function Curriculum() {
   const { data, error, loading, reload } = useApi("/api/curriculum");
   if (loading && !data) return <Loading />;
   if (error) return <ErrorBox message={error} onRetry={reload} />;
-  const { modules, concepts, relationships, lessons } = data;
+  const { modules, concepts, relationships, lessons, plan } = data;
   if (!lessons.length && !concepts.length) {
     return (
       <>
@@ -33,9 +33,11 @@ export default function Curriculum() {
   return (
     <>
       <PageHeader title="Curriculum" intro="Modules, lessons and the cognitive level each objective targets. Each level shows the evidence-based status, from remembering to creating." />
+      <WhyThisPlan plan={plan} />
       {groups.map((m: any) => (
         <Section key={m.id} title={m.title}>
           {m.description && <p className="text-muted mb-4 max-w-[70ch]">{m.description}</p>}
+          {plan?.modules[m.id]?.rationale && <p className="mb-4 max-w-[70ch]"><span className="text-muted">Why it is in your plan:</span> {plan.modules[m.id].rationale}</p>}
           {m.lessons.length === 0 ? <Empty>No lessons in this module yet.</Empty> : (
             <ol className="space-y-6">
               {m.lessons.map((l: any) => (
@@ -62,6 +64,30 @@ export default function Curriculum() {
         </Section>
       )}
     </>
+  );
+}
+
+/** The learner's requirements the plan was built from, and what it deliberately leaves out. */
+export function WhyThisPlan({ plan }: { plan: any }) {
+  const req = plan?.requirements;
+  if (!req && !plan?.excluded?.length) return null;
+  const stale = req && plan.built_from !== req.version;
+  return (
+    <Section title="Why this plan">
+      {stale && (
+        <p role="status" className="mb-4 max-w-[70ch] text-warning">
+          ↻ Your learning requirements changed after this plan was made. Ask your agent to review the plan.
+        </p>
+      )}
+      <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[12rem_1fr] max-w-[80ch]">
+        {req?.goals.length > 0 && <><dt className="text-muted">Built for</dt><dd><ul>{req.goals.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
+        {req?.success_criteria.length > 0 && <><dt className="text-muted">Success looks like</dt><dd><ul>{req.success_criteria.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
+        {req?.non_goals.length > 0 && <><dt className="text-muted">Not in scope</dt><dd><ul>{req.non_goals.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
+        {plan.excluded.length > 0 && <><dt className="text-muted">Left out on purpose</dt><dd><ul>{plan.excluded.map((x: any) => <li key={x.topic}>{x.topic}: <span className="text-muted">{x.reason}</span></li>)}</ul></dd></>}
+        {req?.open_questions.length > 0 && <><dt className="text-muted">Still to decide</dt><dd><ul>{req.open_questions.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
+      </dl>
+      <p className="mt-3 text-sm text-muted">To change any of this, tell your agent what changed. It keeps a history of your requirements.</p>
+    </Section>
   );
 }
 

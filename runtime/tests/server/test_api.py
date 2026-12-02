@@ -39,6 +39,8 @@ def test_overview_curriculum_and_lesson(api):
     cur = api.get("/api/curriculum").json()
     assert [l["id"] for l in cur["lessons"]] == ["network-isolation", "connectivity-troubleshooting"]
     assert cur["lessons"][1]["unmet_prerequisites"] == ["network-isolation"]
+    assert cur["plan"]["modules"]["troubleshooting"]["serves"] == ["diagnose-independently"]
+    assert cur["plan"]["requirements"] is None  # not discovered yet in a fresh example workspace
     lesson = api.get("/api/lessons/network-isolation").json()
     assert lesson["artifact_base"].startswith("/artifacts/") and all(a["type"] != "assessment" for a in lesson["artifacts"])
     practice = api.get("/api/lessons/connectivity-troubleshooting").json()["practice_files"]

@@ -10,7 +10,7 @@ import yaml
 from pydantic import ValidationError
 
 from . import contracts as c
-from . import review
+from . import requirements, review
 from .db import dumps, rows, transaction, utcnow
 
 MANIFEST = "manifest.yaml"
@@ -168,6 +168,19 @@ def _check_references(tree: ContentTree) -> None:
         cycle = find_cycle({k.id: k.prerequisites for k in cur.concepts})
         if cycle:
             err("curriculum: concept prerequisites form a cycle: " + " -> ".join(cycle))
+        # Traceability: a concept belongs in the plan through its module, its own `serves`, or by being a
+        # prerequisite of a concept that does.
+        traced = {k.id for k in cur.concepts if k.serves or (k.module and k.module in modules)}
+        stack = list(traced)
+        while stack:
+            for p in concepts[stack.pop()].prerequisites:
+                if p in concepts and p not in traced:
+                    traced.add(p)
+                    stack.append(p)
+        for k in cur.concepts:
+            if k.id not in traced:
+                err(f"curriculum: concept '{k.id}' is not traceable: give it a module, `serves`, or make it a "
+                    "prerequisite of a concept that is")
         for m in cur.modules:
             for lid in m.lessons:
                 if lid not in tree.lessons:
@@ -322,6 +335,9 @@ def sync(conn, learning_dir: Path) -> dict:
                                      (a.id, a.version, ah, dumps(definition), now))
             if lesson.flashcards:
                 review.register_flashcards(conn, lid, lesson.flashcards.cards)
+    trace_errors, trace_warnings = requirements.trace_check(requirements.current(conn), tree.curriculum)
+    tree.errors += trace_errors
+    tree.warnings += trace_warnings
     return tree.report()
 
 

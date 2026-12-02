@@ -46,8 +46,12 @@ Then open your coding agent in the same folder and talk to it:
 
 > I'd like to learn how containers talk to each other. I know basic Linux and have run docker a few times. About 3 hours a week.
 
-The agent initialises the workspace (`los init`), proposes a curriculum, builds the first lesson in `learning/`, and
-the portal shows it immediately. Open it from the overview and work through it.
+The agent first asks a few questions about what you want to be able to do, why, how deep, what is out of scope and
+how much time you have, gives you a few short diagnostic questions, and shows you a summary to correct. It records
+this as your learning requirements (`los requirements show`), then initialises the workspace (`los init`), proposes a
+curriculum in which every module says which of your goals it serves, builds the first lesson in `learning/`, and
+the portal shows it immediately. When your goals change, just say so: the agent saves a new version of the
+requirements and adapts the plan. Open it from the overview and work through it.
 
 ### Try an example first
 

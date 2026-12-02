@@ -11,9 +11,13 @@ modules:
   - id: sourcing
     title: Sourcing and context
     lessons: [sourcing-1789]
+    serves: [judge-sources]
+    rationale: Judging a source starts with asking who made it, when, why and for whom.
   - id: corroboration
     title: Corroboration
     lessons: [corroborating-accounts]
+    serves: [judge-sources]
+    rationale: Reliable judgements compare several accounts instead of trusting one.
 concepts:
   - id: primary-source
     title: Primary source

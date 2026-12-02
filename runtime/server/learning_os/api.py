@@ -24,7 +24,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from . import __version__, insights, learning, ops, review
+from . import __version__, insights, learning, ops, requirements, review
 from .config import Workspace, load_workspace
 from .content import assessment_definition, lesson_manifest, practice_files, public_assessment, resolve_artifact
 from .db import connect, migrate, rows
@@ -260,7 +260,7 @@ def create_app(root: Path | None = None, extra_hosts: set[str] | None = None, po
 
     @app.get("/api/curriculum")
     def curriculum(conn=Depends(db)):
-        return insights.curriculum(conn)
+        return {**insights.curriculum(conn), "plan": requirements.plan(conn, ws.learning_dir / "curriculum.yaml")}
 
     @app.get("/api/lessons/{lesson_id}")
     def lesson(lesson_id: str, conn=Depends(db)):
