@@ -25,6 +25,26 @@ Text for definitions and arguments; diagram for structure; animation only for ch
 simulation when the learner must predict → manipulate → observe → explain; worked example before
 independent practice for novices; timeline/map for chronology/space; playground for procedures.
 
+## Writing for comprehension (progressive pacing)
+For any concept the learner has not yet demonstrated in `los context`, never compress multiple unfamiliar terms
+into a single terse paragraph. Unpack foundations step by step before combining them:
+- **One new idea per section.** Split multi-part mechanisms into numbered or clearly titled steps (`Step 1`, `Step 2`, …)
+  that build one link at a time rather than introducing an entire chain at once.
+- **Problem → Mechanism → Everyday analogy (with limits) → Running example.** For each foundational concept:
+  1. Start with the concrete problem that exists without it (why does this thing need to exist?).
+  2. Explain what the concept or component actually does and *how* it connects in practice (do not skip the
+     concrete mechanism behind a rule, such as how a mapping or configuration is created or changed).
+  3. Offer one everyday analogy when helpful, and explicitly state where that analogy breaks down
+     (inline or in the lesson's limitations).
+  4. Ground it immediately in the learner's concrete running example before introducing the next term.
+- **Define at first use; no unexplained jargon clusters.** Introduce terms only when the learner is about to use them,
+  and include a compact quick-reference glossary in `notes.md` when a lesson introduces several new terms.
+- **Scope `data-los-reveal-after` tightly.** Use `hidden` + `data-los-reveal-after="<id>"` only for post-answer
+  follow-up prompts or the *explore* simulator after a *predict* item—never wrap subsequent instructional sections or
+  the remainder of the lesson inside a hidden block.
+- **Match learner depth.** If the learner has already demonstrated a prerequisite, keep it to a brief recap instead
+  of over-explaining what they already know.
+
 ## Build rules (enforced by the runtime sandbox; violations simply break)
 - Link `/sdk/lesson.css` and `<script src="/sdk/learning-sdk.js" defer>`. No CDN or remote scripts, fonts,
   images or fetches: lessons are opaque-origin sandboxes with `connect-src 'none'`.
@@ -50,6 +70,10 @@ independent practice for novices; timeline/map for chronology/space; playground 
 
 ## Critic pass (mandatory before publishing important material)
 - Accuracy: every claim matches a cited source; simplifications are labelled with their limits.
+- Cognitive load & pacing: foundational terms are defined on first use, at most one major new concept per section,
+  every analogy states its limits, and no unexplained jargon clusters remain for the learner's diagnosed level.
+- Progressive disclosure & answer leakage: `data-los-reveal-after` hides only post-answer follow-ups or predict→explore
+  panels (never unrelated sections), and surrounding prose does not leak answers before or right under a checkpoint.
 - Simulation fidelity: the model shows the intended rule and says what it leaves out.
 - Answer keys independently re-derived (solve each item yourself without looking at the key).
 - Items unambiguous; distractors plausible and tied to real misconceptions; hints do not give the answer early.
