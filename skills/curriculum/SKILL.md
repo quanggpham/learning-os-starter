@@ -6,7 +6,7 @@ description: Learning OS curriculum designer. Use when the learner wants to star
 # Curriculum skill (roles: Curriculum Designer, Learning Analyst)
 
 Read `AGENTS.md` first if you have not. Pedagogy reference: `PEDAGOGY.md` §Bloom, §Mastery learning.
-Contracts: `ARCHITECTURE.md` §Content contracts.
+Contracts: `ARCHITECTURE.md` §Content contracts. Visual roadmap & concept map follow `DESIGN.md`.
 
 ## Inputs
 - The learner's words (goal, context, constraints). Never require them to use special terms: you translate

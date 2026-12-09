@@ -8,185 +8,104 @@
 <script src="/sdk/learning-sdk.js" defer></script>
 </head>
 <body>
-<main class="los-lesson" data-lesson-id="network-isolation">
+<main class="los-lesson" data-archetype="lesson" data-lesson-id="network-isolation">
 
 <header>
   <p class="los-eyebrow">Container networking · Lesson 1</p>
   <h1>Network isolation and naming</h1>
   <p class="los-lede">Why “localhost” inside a container is not your computer, and how containers find each other by name.</p>
+  <div class="los-meta-row"><span>About 20 min</span><span>Prerequisites: docker run basics</span></div>
 </header>
 
 <section aria-labelledby="goals">
   <h2 id="goals">By the end you can</h2>
   <ul class="los-objectives">
-    <li><span class="los-bloom">Understand</span> Explain what a network namespace isolates and what localhost means inside a container.</li>
-    <li><span class="los-bloom">Understand</span> Explain why names resolve on a user-defined bridge but not on the default bridge.</li>
-    <li><span class="los-bloom">Remember</span> Publish a container port on the host, and know that EXPOSE does not.</li>
+    <li><span class="los-bloom">understand</span><span>Explain what a network namespace isolates and what localhost means inside a container.</span></li>
+    <li><span class="los-bloom">understand</span><span>Explain why names resolve on a user-defined bridge but not on the default bridge.</span></li>
+    <li><span class="los-bloom">remember</span><span>Publish a container port on the host, and know that EXPOSE does not.</span></li>
   </ul>
-  <p class="los-muted">Prerequisites: you have run a container with <code>docker run</code>. Nothing else.</p>
 </section>
 
 <section aria-labelledby="problem">
   <h2 id="problem">A puzzle to start</h2>
-  <p>You run PostgreSQL in one container and your app in another. The app is configured with
-     <code>DATABASE_HOST=localhost</code>. On your laptop, outside containers, this worked. Inside containers it fails with
-     “connection refused”. Keep this puzzle in mind; by the end you will be able to explain it.</p>
+  <p>You run PostgreSQL in one container and your app in another. The app is configured with <code>DATABASE_HOST=localhost</code>. On your laptop, outside containers, this worked. Inside containers it fails with <strong>connection refused</strong>. Keep this puzzle in mind; by the end you will be able to explain it.</p>
 </section>
 
 <section aria-labelledby="ns">
   <h2 id="ns">Each container has its own network namespace</h2>
-  <p>A Linux <strong>network namespace</strong> is a separate copy of the network stack: its own network interfaces,
-     its own routing table, its own port numbers, and its own loopback interface (<code>127.0.0.1</code>, “localhost”).
-     Docker normally gives every container its own one.</p>
-  <figure class="los-figure los-diagram">
-    <svg viewBox="0 0 640 220" role="img" aria-labelledby="ns-title ns-desc">
-      <title id="ns-title">Two containers, each with its own loopback</title>
-      <desc id="ns-desc">The host contains two boxes, web and db. Each box has its own localhost. An arrow from web's localhost loops back into web itself; it does not reach db or the host.</desc>
-      <rect class="node" x="10" y="10" width="620" height="200" rx="14"/>
-      <text x="26" y="34" class="label-muted">Host</text>
-      <rect class="node" x="50" y="56" width="230" height="130" rx="10"/>
-      <text x="66" y="80">web</text>
-      <rect class="node" x="70" y="96" width="140" height="34" rx="6"/>
-      <text x="82" y="118">localhost (web’s own)</text>
-      <path class="focus" d="M 210 113 C 260 113, 260 160, 140 160 C 90 160, 90 140, 95 132" fill="none"/>
-      <rect class="node" x="360" y="56" width="230" height="130" rx="10"/>
-      <text x="376" y="80">db  (listens on 5432)</text>
-      <rect class="node" x="380" y="96" width="140" height="34" rx="6"/>
-      <text x="392" y="118">localhost (db’s own)</text>
-    </svg>
-    <figcaption>Each container’s localhost points back into itself.</figcaption>
-  </figure>
-
-  <form class="los-activity" data-los="quiz" data-question="q-localhost" data-hints="3">
-    <span class="los-activity-kind">Check your understanding</span>
-    <span class="los-activity-title">Inside the container web, a program connects to localhost:5432. Where does that connection go?</span>
-    <fieldset class="los-choices">
-      <legend class="visually-hidden">Choose one</legend>
-      <label><input type="radio" name="answer" value="a"> To the db container, because both are on the same network</label>
-      <label><input type="radio" name="answer" value="b"> To the host machine</label>
-      <label><input type="radio" name="answer" value="c"> To port 5432 inside web’s own network namespace</label>
-      <label><input type="radio" name="answer" value="d"> To every container that listens on 5432</label>
-    </fieldset>
-    <div class="los-row">
-      <label>Confidence
-        <select name="confidence"><option value="">—</option><option value="1">1 guess</option><option value="3">3 fairly sure</option><option value="5">5 certain</option></select>
-      </label>
-      <button type="submit">Check</button>
-      <button type="button" data-los-hint>Hint</button>
-    </div>
-    <ol class="los-hints" data-los-hints></ol>
-    <div class="los-feedback" data-los-feedback></div>
-  </form>
-
-  <form class="los-activity" data-los="quiz" data-question="q-two-port-80" data-type="true_false" data-hints="2">
-    <span class="los-activity-kind">True or false</span>
-    <span class="los-activity-title">Two containers can both listen on port 80 at the same time without a conflict.</span>
-    <fieldset class="los-choices">
-      <legend class="visually-hidden">True or false</legend>
-      <label><input type="radio" name="answer" value="true"> True</label>
-      <label><input type="radio" name="answer" value="false"> False</label>
-    </fieldset>
-    <div class="los-row"><button type="submit">Check</button><button type="button" data-los-hint>Hint</button></div>
-    <ol class="los-hints" data-los-hints></ol>
-    <div class="los-feedback" data-los-feedback></div>
-  </form>
-
-  <aside class="los-callout los-key-insight">
-    <span class="los-callout-title">Publishing is separate from listening</span>
-    <p>A process listening on port 80 inside a container is invisible from the host until you <em>publish</em> it:
-       <code>docker run -p 8080:80 nginx</code> maps host port 8080 to container port 80. <code>EXPOSE 80</code> in a Dockerfile
-       only documents the port; it publishes nothing.</p>
-  </aside>
+  <div class="los-definition"><span class="los-definition-term">Linux network namespace</span><p>A separate copy of the network stack: its own network interfaces, its own routing table, its own port numbers, and its own loopback interface (<code>127.0.0.1</code>, “localhost”).</p><p class="los-muted">Docker normally gives every container its own network namespace.</p></div>
+  <div class="los-lab"><div class="los-lab-header"><p class="los-lab-title">Isolated loopback interfaces</p></div><p class="visually-hidden">The host contains two boxes, web and db. Each box has its own localhost. An arrow from web&#x27;s localhost loops back into web itself; it does not reach db or the host.</p><figure class="los-figure los-diagram"><svg viewBox="0 0 640 220" role="img" aria-labelledby="ns-title ns-desc">
+  <title id="ns-title">Two containers, each with its own loopback</title>
+  <desc id="ns-desc">The host contains two boxes, web and db. Each box has its own localhost. An arrow from web's localhost loops back into web itself; it does not reach db or the host.</desc>
+  <rect class="node-alt" x="10" y="10" width="620" height="200" rx="12"/>
+  <text x="26" y="34" class="label-muted">Host machine</text>
+  <rect class="node" x="50" y="54" width="230" height="132" rx="10"/>
+  <text x="66" y="78" font-weight="600">web container</text>
+  <rect class="node-alt" x="70" y="96" width="150" height="34" rx="6"/>
+  <text x="82" y="117">localhost (web’s own)</text>
+  <path class="focus" d="M 220 113 C 266 113, 266 162, 145 162 C 92 162, 92 140, 98 132"/>
+  <rect class="node" x="360" y="54" width="230" height="132" rx="10"/>
+  <text x="376" y="78" font-weight="600">db container</text>
+  <text x="376" y="96" class="label-muted">listens on port 5432</text>
+  <rect class="node-alt" x="380" y="112" width="150" height="34" rx="6"/>
+  <text x="392" y="133">localhost (db’s own)</text>
+</svg>
+<figcaption>Each container’s localhost points back into itself.</figcaption></figure></div>
+  <form class="los-activity" data-los="quiz" data-question="q-localhost" data-type="multiple_choice" data-hints="3"><span class="los-activity-kind">Check your understanding</span><span class="los-activity-title">Inside the container web, a program connects to localhost:5432. Where does that connection go?</span><fieldset class="los-choices"><legend class="visually-hidden">Choose one</legend><label><input type="radio" name="answer" value="a"> To the db container, because both are on the same network</label><label><input type="radio" name="answer" value="b"> To the host machine</label><label><input type="radio" name="answer" value="c"> To port 5432 inside web’s own network namespace</label><label><input type="radio" name="answer" value="d"> To every container that listens on 5432</label></fieldset><div class="los-row"><label>Confidence <select name="confidence"><option value="">—</option><option value="1">1 guess</option><option value="3">3 fairly sure</option><option value="5">5 certain</option></select></label><button type="submit">Check</button><button type="button" data-los-hint>Hint</button></div><ol class="los-hints" data-los-hints></ol><div class="los-feedback" data-los-feedback></div></form>
+  <form class="los-activity" data-los="quiz" data-question="q-two-port-80" data-type="true_false" data-hints="2"><span class="los-activity-kind">True or false</span><span class="los-activity-title">Two containers can both listen on port 80 at the same time without a conflict.</span><fieldset class="los-choices"><legend class="visually-hidden">Choose one</legend><label><input type="radio" name="answer" value="true"> True</label><label><input type="radio" name="answer" value="false"> False</label></fieldset><div class="los-row"><button type="submit">Check</button><button type="button" data-los-hint>Hint</button></div><ol class="los-hints" data-los-hints></ol><div class="los-feedback" data-los-feedback></div></form>
+  <div class="los-compare"><div><h3>Publishing with -p</h3><ul><li><code>docker run -p 8080:80 nginx</code> forwards host port 8080 to container port 80.</li><li>Actually exposes the service outside the container.</li></ul></div><div><h3>Documenting with EXPOSE</h3><ul><li><code>EXPOSE 80</code> in a Dockerfile records metadata for humans and tooling.</li><li>Publishes nothing on the host by itself.</li></ul></div></div>
+  <aside class="los-callout los-key-insight"><span class="los-callout-title">Publishing is separate from listening</span><p>A process listening on port 80 inside a container stays invisible from the host until you publish it with <code>-p host:container</code>.</p></aside>
 </section>
 
 <section aria-labelledby="names">
   <h2 id="names">How do containers find each other?</h2>
-  <p>If localhost is not the other container, web must use db’s address. Typing IP addresses is brittle, so you want
-     to use the name <code>db</code>. Does that always work?</p>
-
-  <form class="los-activity" data-los="prediction" data-question="p-default-dns">
-    <span class="los-activity-kind">Predict first</span>
-    <span class="los-activity-title">web and db are attached only to Docker’s default bridge network. Will web reach db using the name db?</span>
-    <fieldset class="los-choices">
-      <legend class="visually-hidden">Your prediction</legend>
-      <label><input type="radio" name="answer" value="yes"> Yes, the name resolves</label>
-      <label><input type="radio" name="answer" value="no"> No, only the IP address works</label>
-    </fieldset>
-    <div class="los-row"><button type="submit">Lock in prediction</button></div>
-    <div class="los-feedback" data-los-feedback></div>
-  </form>
-
+  <p>If <code>localhost</code> is not the other container, <code>web</code> must use <code>db</code>’s network address. Hardcoding IP addresses is brittle, so you want to connect by the name <code>db</code>. Does that always work?</p>
+  <form class="los-activity" data-los="prediction" data-question="p-default-dns"><span class="los-activity-kind">Predict first</span><span class="los-activity-title">web and db are attached only to Docker’s default bridge network. Will web reach db using the name db?</span><fieldset class="los-choices"><legend class="visually-hidden">Your prediction</legend><label><input type="radio" name="answer" value="yes"> Yes, the name resolves</label><label><input type="radio" name="answer" value="no"> No, only the IP address works</label></fieldset><div class="los-row"><button type="submit">Lock in prediction</button></div><div class="los-feedback" data-los-feedback></div></form>
   <div data-los-reveal-after="p-default-dns" hidden>
-    <h3>Explore: change the network setup</h3>
-    <p>Pick a setup and an address, then compare what happens. Try to find the rule.</p>
-    <div class="los-sim-controls">
-      <label>Network setup
-        <select id="sim-network">
-          <option value="default">Both on the default bridge</option>
-          <option value="user">Both on user-defined network “appnet”</option>
-          <option value="split">web on “frontend”, db on “backend”</option>
-        </select>
-      </label>
-      <label>web connects to
-        <select id="sim-target">
-          <option value="name">db (by name)</option>
-          <option value="ip">172.18.0.3 (db’s IP)</option>
-          <option value="localhost">localhost</option>
-        </select>
-      </label>
-    </div>
-    <figure class="los-figure los-diagram">
-      <svg id="sim-svg" viewBox="0 0 640 200" role="img" aria-labelledby="sim-title sim-desc">
-        <title id="sim-title">Connection simulation</title>
-        <desc id="sim-desc">Updated as you change the controls.</desc>
-        <rect id="net-a" class="node" x="20" y="40" width="300" height="140" rx="12"/>
-        <rect id="net-b" class="node" x="320" y="40" width="300" height="140" rx="12"/>
-        <text id="net-a-label" x="36" y="62" class="label-muted">bridge</text>
-        <text id="net-b-label" x="336" y="62" class="label-muted"></text>
-        <rect class="node" x="70" y="90" width="120" height="56" rx="8"/><text x="112" y="123">web</text>
-        <rect class="node" x="450" y="90" width="120" height="56" rx="8"/><text x="496" y="123">db</text>
-        <path id="sim-path" class="flow" d="M 190 118 L 450 118"/>
-      </svg>
-    </figure>
-    <p class="los-sim-readout" id="sim-readout" role="status" aria-live="polite"></p>
-
-    <form class="los-activity" data-los="explain" data-question="x-dns-explain">
-      <span class="los-activity-kind">Explain what you observed</span>
-      <label class="los-activity-title" for="x-dns">Why did the name db resolve in one setup and not in another? Use your own words.</label>
-      <textarea id="x-dns" name="response"></textarea>
-      <div class="los-row"><button type="submit">Submit explanation</button></div>
-      <div class="los-feedback" data-los-feedback></div>
-    </form>
-  </div>
-
-  <aside class="los-callout los-misconception">
-    <span class="los-callout-title">“Same machine means localhost”</span>
-    <p>All containers run on the same host, but each has its own network namespace. Running on the same machine says nothing about
-       which <em>network</em> a container sees.</p>
-  </aside>
+<h3>Explore: change the network setup</h3>
+<p>Pick a network setup and a target address, then compare what happens. Try to state the rule.</p>
+<div class="los-lab"><div class="los-lab-header"><p class="los-lab-title">Container DNS &amp; network reachability simulator</p></div><p class="visually-hidden">Interactive network simulation updated as you change the network setup and target address controls.</p><div class="los-sim-controls"><label>Network setup
+  <select id="sim-network">
+    <option value="default">Both on the default bridge</option>
+    <option value="user">Both on user-defined network “appnet”</option>
+    <option value="split">web on “frontend”, db on “backend”</option>
+  </select>
+</label>
+<label>web connects to
+  <select id="sim-target">
+    <option value="name">db (by name)</option>
+    <option value="ip">172.18.0.3 (db’s IP)</option>
+    <option value="localhost">localhost</option>
+  </select>
+</label>
+</div><figure class="los-figure los-diagram"><svg id="sim-svg" viewBox="0 0 640 200" role="img" aria-labelledby="sim-title sim-desc">
+  <title id="sim-title">Connection simulation</title>
+  <desc id="sim-desc">Updated as you change the controls.</desc>
+  <rect id="net-a" class="node-alt" x="20" y="34" width="290" height="146" rx="12"/>
+  <rect id="net-b" class="node-alt" x="330" y="34" width="290" height="146" rx="12"/>
+  <text id="net-a-label" x="36" y="58" class="label-muted">bridge</text>
+  <text id="net-b-label" x="346" y="58" class="label-muted"></text>
+  <rect class="node" x="70" y="88" width="120" height="56" rx="8"/><text x="114" y="121" font-weight="600">web</text>
+  <rect class="node" x="450" y="88" width="120" height="56" rx="8"/><text x="498" y="121" font-weight="600">db</text>
+  <path id="sim-path" class="flow" d="M 190 116 L 450 116"/>
+</svg>
+</figure><p class="los-sim-readout" id="sim-readout" role="status" aria-live="polite"></p></div>
+<form class="los-activity" data-los="explain" data-question="x-dns-explain"><span class="los-activity-kind">Explain what you observed</span><label class="los-activity-title" for="explain-x-dns-explain">Why did the name db resolve in one setup and not in another? Use your own words.</label><textarea id="explain-x-dns-explain" name="response" placeholder="Describe why this happens in your own words..."></textarea><div class="los-row"><button type="submit">Submit explanation</button></div><div class="los-feedback" data-los-feedback></div></form>
+</div>
+  <aside class="los-callout los-misconception"><span class="los-callout-title">“Same machine means localhost”</span><p>All containers run on the same host, but each has its own network namespace. Running on the same machine says nothing about which <em>network</em> a container sees.</p></aside>
 </section>
 
 <section aria-labelledby="teach">
   <h2 id="teach">Teach it back</h2>
-  <aside class="los-callout los-socratic">
-    <span class="los-callout-title">Before you write</span>
-    <p>What would have to be true for localhost inside web to reach db? Is there a setup where that could happen?</p>
-  </aside>
-  <form class="los-activity" data-los="feynman" data-question="f-namespace" data-concept="network-namespace">
-    <span class="los-activity-kind">Feynman explanation</span>
-    <label class="los-activity-title" for="f-ns">Explain to a friend who has never used containers what a network namespace isolates, and why
-      localhost inside a container is not the host. Avoid jargon you do not explain.</label>
-    <textarea id="f-ns" name="response"></textarea>
-    <div class="los-row"><button type="submit">Submit my explanation</button></div>
-    <div class="los-feedback" data-los-feedback></div>
-  </form>
+  <aside class="los-callout los-socratic"><span class="los-callout-title">Before you write</span><p>What would have to be true for localhost inside web to reach db? Is there a setup where that could happen?</p></aside>
+  <form class="los-activity" data-los="feynman" data-question="f-namespace" data-concept="network-namespace"><span class="los-activity-kind">Feynman explanation</span><label class="los-activity-title" for="feynman-f-namespace">Explain to a friend who has never used containers what a network namespace isolates, and why localhost inside a container is not the host. Avoid jargon you do not explain.</label><textarea id="feynman-f-namespace" name="response" placeholder="Explain in plain words as if to a friend..."></textarea><div class="los-row"><button type="submit">Submit my explanation</button></div><div class="los-feedback" data-los-feedback></div></form>
 </section>
 
-<section class="los-summary" aria-labelledby="sum">
-  <h2 id="sum">Summary</h2>
+<section class="los-summary" aria-labelledby="summary">
+  <h2 id="summary">Summary</h2>
   <ul>
-    <li>Each container has its own network namespace: own interfaces, ports and localhost.</li>
-    <li>Publish with <code>-p host:container</code>; EXPOSE only documents.</li>
+    <li>Each container has its own network namespace: own interfaces, ports, and <code>localhost</code>.</li>
+    <li>Publish with <code>-p host:container</code>; <code>EXPOSE</code> only documents.</li>
     <li>Names resolve on user-defined networks (Docker’s embedded DNS), not on the default bridge.</li>
     <li>Containers on different user-defined networks cannot reach each other unless connected to a shared one.</li>
   </ul>
@@ -194,15 +113,7 @@
 
 <section aria-labelledby="reflect">
   <h2 id="reflect">Reflect</h2>
-  <form class="los-activity" data-los="reflection" data-prompt="What was surprising, and how sure are you that you could fix the opening puzzle now?" data-concept="network-namespace">
-    <label class="los-activity-title" for="refl">What surprised you, and how sure are you that you could now fix the puzzle from the start?</label>
-    <textarea id="refl" name="response"></textarea>
-    <div class="los-row">
-      <label>Confidence <select name="confidence"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
-      <button type="submit">Save reflection</button>
-    </div>
-    <div class="los-feedback" data-los-feedback></div>
-  </form>
+  <form class="los-activity" data-los="reflection" data-prompt="What surprised you, and how sure are you that you could now fix the puzzle from the start?" data-concept="network-namespace"><span class="los-activity-kind">Reflection</span><label class="los-activity-title" for="reflect-what-surprised-you-and">What surprised you, and how sure are you that you could now fix the puzzle from the start?</label><textarea id="reflect-what-surprised-you-and" name="response"></textarea><div class="los-row"><label>Confidence <select name="confidence"><option value="">—</option><option value="1">1 guess</option><option value="3">3 fairly sure</option><option value="5">5 certain</option></select></label><button type="submit">Save reflection</button></div><div class="los-feedback" data-los-feedback></div></form>
   <p class="los-row"><button type="button" data-los-complete class="los-button-primary">I have finished this lesson</button></p>
   <p class="los-muted">Finishing records that you studied the lesson. It does not count as showing mastery: the final check does.</p>
 </section>
@@ -216,8 +127,8 @@
   </ol>
   <p>Simplified to Docker’s bridge driver on Linux; host and overlay networks, IPv6 and Docker Desktop’s VM are left out. The simulation shows reachability rules only.</p>
 </footer>
-</main>
 
+</main>
 <script>
 (function () {
   const net = document.getElementById("sim-network");

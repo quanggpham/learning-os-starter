@@ -5,86 +5,58 @@ description: Learning OS lesson designer. Use when the learner asks for a lesson
 
 # Design skill (roles: Lesson Designer, Critic)
 
-References: `DESIGN.md` (visual system, lesson components, when to use which format),
-`PEDAGOGY.md` §Cognitive load, `ARCHITECTURE.md` §Content contracts and §Security.
-Working example: `runtime/examples/devops/learning/01-network-isolation/lesson.html`.
+Canonical references (read only the section you need):
+- `DESIGN.md` — design philosophy, tokens, page archetypes, anti-AI-slop rules.
+- `docs/RENDERING.md` — `lesson.yaml` semantic block schema and `los render`.
+- `docs/COMPONENTS.md` — component usage and container discipline.
+- `docs/VISUALIZATION.md` — context-aware visualizations and SVG tokens.
+- `PEDAGOGY.md` §Cognitive load; `ARCHITECTURE.md` §Content contracts and §Security.
+- Working example: `runtime/examples/devops/learning/01-network-isolation/lesson.yaml` (and compiled `lesson.html`).
 
 ## Inputs
-- Objectives (from the manifest or Curriculum skill) and the Research summary with sources.
+- Objectives (from `manifest.yaml` or Curriculum skill) and Research summary with sources.
 - Learner context: `los context --focus <lesson>` (prior knowledge, misconceptions, preferences).
 
 ## Outputs (in `learning/<NN-topic>/`)
 - `manifest.yaml` (new or **version bumped** if objectives/artifacts change).
-- `lesson.html` only when interaction helps the objective; otherwise `notes.md` is enough.
+- `lesson.yaml` + compiled `lesson.html` (`los render learning/<NN-topic>/lesson.yaml`) when interactive learning helps the objective; otherwise `notes.md` is enough. For standalone bespoke labs/playgrounds, write HTML directly using `/sdk/lesson.css` and `/sdk/learning-sdk.js`.
 - `notes.md` (always: readable offline summary with sources).
-- `assessment.json` checkpoint items (with the Practice/Assess skills) and `flashcards.json` for facts worth recall.
+- `assessment.json` checkpoint items (with Practice/Assess skills) and `flashcards.json` for facts worth recall.
 - Visual artifacts declared in the manifest with a `description` (text alternative).
 
-## Choose the format from the objective (DESIGN.md §Format selection)
-Text for definitions and arguments; diagram for structure; animation only for change over time;
-simulation when the learner must predict → manipulate → observe → explain; worked example before
-independent practice for novices; timeline/map for chronology/space; playground for procedures.
+## Mandatory 8-step UI generation workflow
+1. **Determine the educational objective.** Confirm each activity targets a named objective and Bloom level.
+2. **Choose the page archetype** (`DESIGN.md` §3): `lesson` (editorial long-form reading), `lab` (exploratory interactive simulation), `assessment` (distraction-free check), or `artifact` (bespoke context-aware interactive tool).
+3. **Select existing semantic components** (`docs/COMPONENTS.md`) — never invent custom CSS for buttons, choices, callouts, or feedback.
+4. **Author structured content in `lesson.yaml`** (`docs/RENDERING.md`) separating what to teach from presentation.
+5. **Introduce a custom `visualization` only when justified** (`docs/VISUALIZATION.md`). If plain text explains the idea clearly, omit the visualization.
+6. **Compile and render using the shared design system**: run `los render learning/<NN-topic>/lesson.yaml` (or link `/sdk/lesson.css` and `/sdk/learning-sdk.js` in bespoke HTML using only `--los-*` tokens).
+7. **Validate interaction, accessibility, and responsive behavior**: run `los validate`, verify keyboard navigation, text alternatives, Vietnamese/UTF-8 rendering, and narrow-screen layout.
+8. **Review against the Critic pass and anti-AI-slop rules** before presenting to the learner.
 
 ## Writing for comprehension (progressive pacing)
-For any concept the learner has not yet demonstrated in `los context`, never compress multiple unfamiliar terms
-into a single terse paragraph. Unpack foundations step by step before combining them:
-- **One new idea per section.** Split multi-part mechanisms into numbered or clearly titled steps (`Step 1`, `Step 2`, …)
-  that build one link at a time rather than introducing an entire chain at once.
-- **Problem → Mechanism → Everyday analogy (with limits) → Running example.** For each foundational concept:
-  1. Start with the concrete problem that exists without it (why does this thing need to exist?).
-  2. Explain what the concept or component actually does and *how* it connects in practice (do not skip the
-     concrete mechanism behind a rule, such as how a mapping or configuration is created or changed).
-  3. Offer one everyday analogy when helpful, and explicitly state where that analogy breaks down
-     (inline or in the lesson's limitations).
-  4. Ground it immediately in the learner's concrete running example before introducing the next term.
-- **Define at first use; no unexplained jargon clusters.** Introduce terms only when the learner is about to use them,
-  and include a compact quick-reference glossary in `notes.md` when a lesson introduces several new terms.
-- **Scope `data-los-reveal-after` tightly.** Use `hidden` + `data-los-reveal-after="<id>"` only for post-answer
-  follow-up prompts or the *explore* simulator after a *predict* item—never wrap subsequent instructional sections or
-  the remainder of the lesson inside a hidden block.
-- **Match learner depth.** If the learner has already demonstrated a prerequisite, keep it to a brief recap instead
-  of over-explaining what they already know.
+For any concept the learner has not yet demonstrated in `los context`, never compress multiple unfamiliar terms into a single terse paragraph:
+- **One new idea per section.** Split multi-part mechanisms into numbered `steps` or clearly titled sections.
+- **Problem → Mechanism → Everyday analogy (with limits) → Running example.** Start with the problem, explain *how* the mechanism actually works, state where any analogy breaks down, and ground it in the running example.
+- **Define at first use; no unexplained jargon clusters.** Use `definition` blocks and include a compact glossary in `notes.md`.
+- **Scope `reveal_after` (`data-los-reveal-after`) tightly.** Hide only post-answer follow-ups or the *explore* lab after a *predict* item—never wrap subsequent instructional sections inside a hidden block.
+- **Match learner depth.** Keep already-demonstrated prerequisites to a brief recap.
 
-## Build rules (enforced by the runtime sandbox; violations simply break)
-- Link `/sdk/lesson.css` and `<script src="/sdk/learning-sdk.js" defer>`. No CDN or remote scripts, fonts,
-  images or fetches: lessons are opaque-origin sandboxes with `connect-src 'none'`.
-- Capture evidence with the declarative components (`form[data-los=quiz|prediction|feynman|reflection|explain|practice]`,
-  `[data-los-hint]`, `[data-los-complete]`) or `window.Learning.*`. Every `data-question` must exist in
-  `assessment.json`. Never put answer keys, correctness logic or hint text in the HTML: the runtime grades
-  and releases hints.
-- Stable ids (lowercase, `a-z0-9.-_`). Keyboard accessible native controls, visible focus, `role="img"` +
-  `<title>/<desc>` on SVG, `aria-live` on changing readouts, works without animation, respects reduced motion.
-- No dialogs (`alert/confirm` are blocked in the sandbox), no top navigation, no storage APIs.
-- Keep it lean: one idea per section, progressive disclosure (`hidden` + `data-los-reveal-after`), no decoration.
-- Include: objectives, prerequisites, a motivating problem, explanation, examples + counterexample,
-  retrieval checkpoint, Socratic prompt, Feynman activity, summary, reflection, sources and limitations
-  — as a guideline, not a rigid template.
+## Build & anti-AI-slop rules (enforced by sandbox & Critic)
+- Link `/sdk/lesson.css` and `<script src="/sdk/learning-sdk.js" defer>`. Zero CDNs, remote fonts, images, or `fetch` (`connect-src 'none'`).
+- Capture evidence with declarative components (`quiz`, `prediction`, `feynman`, `explain`, `practice`, `reflection`) or `window.Learning.*`. Every `question_id` must exist in `assessment.json`. Never put answer keys or hints in HTML.
+- No decorative gradients, glassmorphism, glowing shadows, emoji icons, card grids, nested cards, hero banners, or oversized headings.
+- Stable lowercase ids (`a-z0-9.-_`). Native keyboard-accessible controls, `<title>/<desc>` on SVG, `aria-live` on readouts, reduced-motion safe, no `alert/confirm`, no storage APIs.
 
-## Workflow
-1. Draft the outline against each objective (which section produces evidence for which objective).
-2. Write `assessment.json` items first (with Practice/Assess skills), then the lesson that prepares for them.
-3. Build the HTML/notes; reuse components from `DESIGN.md`.
-4. `los validate` — fix every error.
-5. **Critic pass** (below). Fix findings, then tell the learner the lesson is ready (it appears in the
-   portal automatically; no frontend change needed) and why it was designed this way.
+## Critic pass (mandatory before publishing)
+- Accuracy: every claim matches a cited source; simplifications state their limits.
+- Cognitive load: terms defined on first use, at most one major new concept per section, analogies state limits.
+- Progressive disclosure & answer leakage: `reveal_after` scoped tightly; prose does not leak answers right before/under checkpoints.
+- Visual restraint: uses shared design system (`lesson.yaml` + `los render` or `--los-*` tokens), no card soup or decorative clutter.
+- Answer keys independently re-derived; distractors tied to real misconceptions; hints do not reveal answers early.
+- Accessibility: keyboard operable, AA contrast via tokens, text alternatives for visuals, mobile-friendly.
 
-## Critic pass (mandatory before publishing important material)
-- Accuracy: every claim matches a cited source; simplifications are labelled with their limits.
-- Cognitive load & pacing: foundational terms are defined on first use, at most one major new concept per section,
-  every analogy states its limits, and no unexplained jargon clusters remain for the learner's diagnosed level.
-- Progressive disclosure & answer leakage: `data-los-reveal-after` hides only post-answer follow-ups or predict→explore
-  panels (never unrelated sections), and surrounding prose does not leak answers before or right under a checkpoint.
-- Simulation fidelity: the model shows the intended rule and says what it leaves out.
-- Answer keys independently re-derived (solve each item yourself without looking at the key).
-- Items unambiguous; distractors plausible and tied to real misconceptions; hints do not give the answer early.
-- Feynman/explain activities require the learner's own words.
-- Executable content: none runs on the host; scripts only manipulate the page.
-- Accessibility: keyboard path, contrast via tokens, text alternatives, no colour-only meaning.
-
-## Revising a lesson
-Bump `version` in the manifest (and in `assessment.json` assessments you change). Old evidence stays
-linked to the old version; never rewrite history to fit the new version.
-
-## Failure handling
-- Cannot verify content: ship `notes.md` only, marked as draft, and do not add assessment items for unverified claims.
-- The learner has no browser: provide `notes.md` and run the activities in conversation (Teach skill).
+## Revising a lesson & failure handling
+- Bump `version` in `manifest.yaml` (and changed `assessment.json` assessments). Re-run `los render` if `lesson.yaml` changed.
+- Cannot verify content: ship `notes.md` only as draft without unverified assessment items.
+- No browser: provide `notes.md` and run activities in conversation (`skills/teach`).

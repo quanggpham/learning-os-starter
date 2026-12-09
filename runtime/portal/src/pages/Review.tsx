@@ -4,13 +4,13 @@ import { outcomeLabel } from "../Item";
 import { Empty, ErrorBox, Loading, PageHeader, Section, useApi, when } from "../ui";
 
 const RATINGS = [
-  { value: 1, label: "Again", help: "I could not recall it" },
-  { value: 2, label: "Hard", help: "Recalled with real effort" },
+  { value: 1, label: "Again", help: "Could not recall" },
+  { value: 2, label: "Hard", help: "With real effort" },
   { value: 3, label: "Good", help: "Recalled correctly" },
   { value: 4, label: "Easy", help: "Instant and certain" },
 ];
 const KIND: Record<string, string> = {
-  recall: "Recall", reassessment: "Delayed check", misconception: "Revisit a misunderstanding",
+  recall: "Active recall", reassessment: "Delayed check", misconception: "Revisit a misunderstanding",
 };
 
 export default function Review() {
@@ -33,34 +33,45 @@ export default function Review() {
   };
 
   return (
-    <>
+    <div className="max-w-[780px]">
       <PageHeader title="Review" intro="Retrieve first, then check. Ratings schedule the next review; they are not used as evidence of understanding." />
       {err && <ErrorBox message={err} />}
       {items.length === 0 && <Empty>Nothing is due. Upcoming reviews appear here when their time comes.</Empty>}
       {current && session && (
-        <section aria-label="Review item" className="mb-12">
-          <p className="text-sm text-muted mb-2">{index + 1} of {items.length} · {KIND[current.kind] ?? current.kind}</p>
+        <section aria-label="Review item" className="mb-10 rounded-lg border border-line bg-surface p-5 md:p-6">
+          <div className="flex items-center justify-between gap-4 mb-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-accent">{KIND[current.kind] ?? current.kind}</span>
+            <span className="text-xs text-muted tabular-nums">{index + 1} of {items.length}</span>
+          </div>
+          <div className="h-1 w-full rounded-full bg-neutral-soft overflow-hidden mb-5" aria-hidden="true">
+            <div className="h-full bg-accent transition-all" style={{ width: `${((index + 1) / items.length) * 100}%` }} />
+          </div>
           {current.kind === "recall"
             ? <RecallCard key={current.id} item={current} session={session} onDone={next} />
             : <WrittenCard key={current.id} item={current} session={session} onDone={next} />}
         </section>
       )}
       {items.length > 0 && !current && (
-        <p className="mb-12 text-[length:var(--los-text-lg)]">Done for now: {done.length} item(s) reviewed. <button className="text-accent hover:underline" onClick={() => { setIndex(0); setDone([]); due.reload(); history.reload(); }}>Check for more</button></p>
+        <div className="mb-10 rounded-lg border border-success-border bg-success-soft px-5 py-4 text-sm">
+          <p className="font-medium text-ink">
+            Done for now: {done.length} item(s) reviewed.{" "}
+            <button className="text-accent hover:underline font-semibold ml-1" onClick={() => { setIndex(0); setDone([]); due.reload(); history.reload(); }}>Check for more</button>
+          </p>
+        </div>
       )}
       <Section title="Recent reviews">
         {!history.data?.length ? <Empty>No reviews yet.</Empty> : (
-          <ul className="divide-y divide-line text-sm">
+          <ul className="divide-y divide-line-subtle text-sm">
             {history.data.map((h: any) => (
-              <li key={h.event_id} className="py-2 grid grid-cols-[1fr_auto] gap-3">
-                <span>{h.prompt.slice(0, 90)}</span>
-                <span className="text-muted whitespace-nowrap">{RATINGS.find((r) => r.value === h.rating)?.label} · next {when(h.due_at_after)}</span>
+              <li key={h.event_id} className="py-2.5 grid grid-cols-[1fr_auto] gap-3 items-baseline">
+                <span className="text-ink-secondary">{h.prompt.slice(0, 90)}</span>
+                <span className="text-xs text-muted whitespace-nowrap tabular-nums">{RATINGS.find((r) => r.value === h.rating)?.label} · next {when(h.due_at_after)}</span>
               </li>
             ))}
           </ul>
         )}
       </Section>
-    </>
+    </div>
   );
 }
 
@@ -91,20 +102,24 @@ function RecallCard({ item, session, onDone }: { item: any; session: string; onD
   };
 
   return (
-    <div className="max-w-[68ch]">
-      <p className="text-[length:var(--los-text-xl)] font-semibold leading-snug mb-4 whitespace-pre-line">{item.prompt}</p>
-      <label className="block text-sm text-muted mb-1" htmlFor={`a-${item.id}`}>Your answer from memory (optional, but typing makes recall honest)</label>
+    <div className="max-w-[66ch]">
+      <p className="text-[length:var(--los-text-xl)] font-semibold leading-snug text-ink mb-4 whitespace-pre-line">{item.prompt}</p>
+      <label className="block text-xs text-muted mb-1.5" htmlFor={`a-${item.id}`}>Your answer from memory (optional, but typing makes recall honest)</label>
       <textarea id={`a-${item.id}`} className="field min-h-24" value={attempt} disabled={answer !== null} onChange={(e) => setAttempt(e.target.value)} />
       {answer === null ? (
-        <button className="btn btn-primary mt-3" onClick={reveal}>Show answer</button>
+        <button className="btn btn-primary mt-4" onClick={reveal}>Show answer</button>
       ) : (
         <>
-          <div className="mt-4 p-4 rounded-md bg-surface border border-line"><p className="text-sm text-muted mb-1">Answer</p><p className="whitespace-pre-line">{answer}</p></div>
-          <p className="mt-4 text-sm">How well did you recall it?</p>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-4 p-4 rounded-md bg-bg-subtle border border-line">
+            <p className="text-xs font-medium text-muted mb-1">Answer</p>
+            <p className="text-sm text-ink whitespace-pre-line">{answer}</p>
+          </div>
+          <p className="mt-4 text-xs font-medium text-muted">How well did you recall it?</p>
+          <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
             {RATINGS.map((r) => (
-              <button key={r.value} className="btn" disabled={busy} onClick={() => rate(r.value)} title={r.help}>
-                {r.label}<span className="sr-only">: {r.help}</span>
+              <button key={r.value} className="btn flex-col !items-start !py-2 !px-3 text-left" disabled={busy} onClick={() => rate(r.value)} title={r.help}>
+                <span className="font-semibold text-sm">{r.label}</span>
+                <span className="text-[11px] font-normal text-muted">{r.help}</span>
               </button>
             ))}
           </div>
@@ -121,21 +136,20 @@ function WrittenCard({ item, session, onDone }: { item: any; session: string; on
   const [busy, setBusy] = useState(false);
   const submit = async () => {
     setBusy(true);
-    // shortcut: written reviews are evaluated, so the self-rating is fixed at "Good"; it only labels the log.
     const r = await record("review_completed", session, { concept_id: item.concept_id ?? undefined }, { review_item_id: item.id, rating: 3, response: text.trim() });
     setBusy(false);
     setResult(r);
     if (r.status !== "rejected") clear();
   };
   return (
-    <div className="max-w-[68ch]">
-      <p className="text-[length:var(--los-text-xl)] font-semibold leading-snug mb-2 whitespace-pre-line">{item.prompt}</p>
-      <p className="text-sm text-muted mb-3">Answer in your own words. Your agent evaluates it against the rubric; this is how the evidence stays current.</p>
+    <div className="max-w-[66ch]">
+      <p className="text-[length:var(--los-text-xl)] font-semibold leading-snug text-ink mb-2 whitespace-pre-line">{item.prompt}</p>
+      <p className="text-xs text-muted mb-3">Answer in your own words. Your agent evaluates it against the rubric; this is how the evidence stays current.</p>
       <textarea className="field min-h-36" value={text} disabled={!!result} aria-label="Your answer" onChange={(e) => setText(e.target.value)} />
       {!result ? (
-        <button className="btn btn-primary mt-3" disabled={busy || !text.trim()} onClick={submit}>Submit for evaluation</button>
+        <button className="btn btn-primary mt-4" disabled={busy || !text.trim()} onClick={submit}>Submit for evaluation</button>
       ) : (
-        <div className="mt-3 flex flex-wrap gap-3 items-center">
+        <div className="mt-4 flex flex-wrap gap-3 items-center text-sm">
           <p role="status">{outcomeLabel(result)}</p>
           <button className="btn" onClick={() => onDone(result)}>Next</button>
         </div>

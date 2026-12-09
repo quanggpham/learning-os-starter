@@ -13,7 +13,7 @@ export const LESSON_EVENT_TYPES = new Set([
   "practice_submitted", "reflection_submitted",
 ]);
 
-export type LessonMethod = "event" | "saveState";
+export type LessonMethod = "event" | "saveState" | "resize";
 
 export interface LessonRequest {
   los: 1;
@@ -42,6 +42,12 @@ export interface InitMessage {
   lessonVersion: number;
   resumeState: Record<string, unknown>;
   theme?: "light" | "dark" | "system";
+}
+
+export interface ThemeMessage {
+  los: 1;
+  type: "theme";
+  theme: "light" | "dark" | "system";
 }
 
 export interface SyncStatus {
@@ -84,8 +90,14 @@ export function validateLessonMessage(data: unknown): Validation {
   if (size > MAX_MESSAGE_BYTES) return { ok: false, error: "message too large" };
   if (typeof data.nonce !== "string" || typeof data.id !== "string" || data.id.length > 80)
     return { ok: false, error: "missing nonce or id" };
-  if (data.method !== "event" && data.method !== "saveState") return { ok: false, error: "unknown method" };
+  if (data.method !== "event" && data.method !== "saveState" && data.method !== "resize")
+    return { ok: false, error: "unknown method" };
   if (!isPlainObject(data.params)) return { ok: false, error: "params must be an object" };
+  if (data.method === "resize") {
+    const h = data.params.height;
+    if (typeof h !== "number" || !Number.isFinite(h) || h < 200 || h > 20_000)
+      return { ok: false, error: "invalid resize height" };
+  }
   if (data.method === "event") {
     const p = data.params;
     if (typeof p.event_type !== "string" || !LESSON_EVENT_TYPES.has(p.event_type))

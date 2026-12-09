@@ -19,6 +19,15 @@ export function outcomeLabel(r: any): string {
   return x.note ?? "✓ Saved.";
 }
 
+function outcomeStyle(r: any): string {
+  const x = r?.result ?? {};
+  if (r?.status === "rejected" || r?.status === "conflict") return "bg-danger-soft border-danger-border text-danger";
+  if (x.outcome === "met") return "bg-success-soft border-success-border text-ink";
+  if (x.outcome === "partially_met") return "bg-warning-soft border-warning-border text-ink";
+  if (x.outcome === "not_met") return "bg-neutral-soft border-line-strong text-ink";
+  return "bg-bg-subtle border-line text-ink-secondary";
+}
+
 export function ItemCard({ item, number, sessionId, assessmentId, attemptId, mode, allowRetry = true, onAnswered }: {
   item: any; number: number; sessionId: string; assessmentId: string; attemptId?: string; mode: string;
   allowRetry?: boolean; onAnswered?: (r: any) => void;
@@ -62,51 +71,64 @@ export function ItemCard({ item, number, sessionId, assessmentId, attemptId, mod
     } else setHintMsg(r.status === "queued" ? "The runtime is unreachable, so hints cannot be shown right now." : r.error);
   };
 
-  // Levels 1..hint_count are hints; level 5 is the full explanation, offered last.
   const last = hints.at(-1)?.level ?? 0;
   const nextHint = last < item.hint_count ? last + 1 : last < 5 && item.has_explanation ? 5 : null;
   const fb = result?.result ?? {};
 
   return (
-    <fieldset className="py-6 border-b border-line" disabled={busy}>
+    <fieldset className="rounded-lg border border-line bg-surface p-5 md:p-6 mb-5" disabled={busy}>
       <legend className="sr-only">Question {number}</legend>
-      <p className="text-xs text-muted mb-1">Question {number}{item.transfer ? " · new situation" : ""}{open ? " · written answer, evaluated against the rubric" : ""}</p>
-      <p className="font-medium mb-3 max-w-[72ch] whitespace-pre-line">{item.prompt}</p>
+      <p className="text-xs font-medium text-muted mb-2">
+        <span>Question {number}</span>
+        {item.transfer && <span className="text-info"> · new situation</span>}
+        {open && <span> · written answer, evaluated against the rubric</span>}
+      </p>
+      <p className="font-medium text-base text-ink mb-4 max-w-[66ch] whitespace-pre-line leading-relaxed">{item.prompt}</p>
 
       {(CHOICE.has(item.type) || item.type === "true_false") && (
-        <div className="space-y-1" role="radiogroup">
-          {(item.type === "true_false" ? [{ id: "true", text: "True" }, { id: "false", text: "False" }] : item.choices).map((c: any) => (
-            <label key={c.id} className="flex gap-2 items-start py-1 cursor-pointer">
-              <input type="radio" name={`${assessmentId}-${item.id}`} value={c.id} checked={answer === c.id}
-                onChange={() => setAnswer(c.id)} disabled={done} className="mt-1" />
-              <span>{c.text}</span>
-            </label>
-          ))}
+        <div className="grid gap-2 max-w-[66ch]" role="radiogroup">
+          {(item.type === "true_false" ? [{ id: "true", text: "True" }, { id: "false", text: "False" }] : item.choices).map((c: any) => {
+            const selected = answer === c.id;
+            return (
+              <label key={c.id} className={`flex gap-3 items-start px-3.5 py-2.5 rounded-md border cursor-pointer text-sm transition-colors ${
+                selected ? "border-accent bg-accent-soft text-ink" : "border-line bg-bg hover:border-line-strong hover:bg-surface-hover text-ink-secondary"
+              }`}>
+                <input type="radio" name={`${assessmentId}-${item.id}`} value={c.id} checked={selected}
+                  onChange={() => setAnswer(c.id)} disabled={done} className="mt-1 accent-accent" />
+                <span>{c.text}</span>
+              </label>
+            );
+          })}
         </div>
       )}
       {item.type === "multiple_select" && (
-        <div className="space-y-1">
-          <p className="text-sm text-muted">Select all that apply.</p>
-          {item.choices.map((c: any) => (
-            <label key={c.id} className="flex gap-2 items-start py-1 cursor-pointer">
-              <input type="checkbox" checked={answer.includes(c.id)} disabled={done} className="mt-1"
-                onChange={(e) => setAnswer((a: string[]) => e.target.checked ? [...a, c.id] : a.filter((x) => x !== c.id))} />
-              <span>{c.text}</span>
-            </label>
-          ))}
+        <div className="grid gap-2 max-w-[66ch]">
+          <p className="text-xs text-muted mb-1">Select all that apply.</p>
+          {item.choices.map((c: any) => {
+            const selected = answer.includes(c.id);
+            return (
+              <label key={c.id} className={`flex gap-3 items-start px-3.5 py-2.5 rounded-md border cursor-pointer text-sm transition-colors ${
+                selected ? "border-accent bg-accent-soft text-ink" : "border-line bg-bg hover:border-line-strong hover:bg-surface-hover text-ink-secondary"
+              }`}>
+                <input type="checkbox" checked={selected} disabled={done} className="mt-1 accent-accent"
+                  onChange={(e) => setAnswer((a: string[]) => e.target.checked ? [...a, c.id] : a.filter((x) => x !== c.id))} />
+                <span>{c.text}</span>
+              </label>
+            );
+          })}
         </div>
       )}
       {SHORT.has(item.type) && (
         <input className="field max-w-md" value={answer} disabled={done} aria-label="Your answer" onChange={(e) => setAnswer(e.target.value)} />
       )}
       {open && (
-        <textarea className="field min-h-36" value={answer} disabled={done} aria-label="Your answer"
+        <textarea className="field min-h-36 max-w-[66ch]" value={answer} disabled={done} aria-label="Your answer"
           placeholder="Explain in your own words." onChange={(e) => setAnswer(e.target.value)} />
       )}
 
-      <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-        <label className="flex items-center gap-2 text-muted">How sure are you?
-          <select className="field !w-auto !py-1" value={confidence ?? ""} disabled={done}
+      <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+        <label className="flex items-center gap-2 text-xs text-muted">How sure are you?
+          <select className="field !w-auto !py-1 !text-xs" value={confidence ?? ""} disabled={done}
             onChange={(e) => setConfidence(e.target.value ? Number(e.target.value) : undefined)}>
             <option value="">Skip</option>
             <option value="1">1 · guessing</option><option value="2">2</option><option value="3">3</option>
@@ -121,18 +143,23 @@ export function ItemCard({ item, number, sessionId, assessmentId, attemptId, mod
           </button>
         )}
       </div>
-      {summative && <p className="text-xs text-muted mt-2">Hints are not available in the final check: it measures what you can do on your own.</p>}
+      {summative && <p className="text-xs text-muted mt-2.5">Hints are not available in the final check: it measures what you can do on your own.</p>}
 
       {hints.length > 0 && (
-        <ol className="mt-4 space-y-2 text-sm" aria-label="Hints">
-          {hints.map((h) => <li key={h.level} className="border-l-2 border-info pl-3"><span className="text-muted">{h.level === 5 ? "Full explanation" : `Hint ${h.level}`}: </span>{h.text}</li>)}
+        <ol className="mt-4 space-y-2 text-sm max-w-[66ch]" aria-label="Hints">
+          {hints.map((h) => (
+            <li key={h.level} className="border-l-2 border-info bg-info-soft rounded-r-sm px-3.5 py-2">
+              <span className="text-xs font-semibold text-info mr-1.5">{h.level === 5 ? "Full explanation:" : `Hint ${h.level}:`}</span>
+              <span className="text-ink-secondary">{h.text}</span>
+            </li>
+          ))}
         </ol>
       )}
-      {hintMsg && <p className="text-sm text-danger mt-2">{hintMsg}</p>}
+      {hintMsg && <p className="text-xs text-danger mt-2">{hintMsg}</p>}
 
       {result && (
-        <div role="status" aria-live="polite" className="mt-4 text-sm max-w-[72ch] space-y-1">
-          <p className="font-medium">{outcomeLabel(result)}</p>
+        <div role="status" aria-live="polite" className={`mt-4 rounded-md border px-4 py-3 text-sm max-w-[66ch] space-y-1 ${outcomeStyle(result)}`}>
+          <p className="font-semibold">{outcomeLabel(result)}</p>
           {fb.choice_feedback && <p>{fb.choice_feedback}</p>}
           {fb.feedback && <p>{fb.feedback}</p>}
           {fb.explanation && <p className="text-muted">{fb.explanation}</p>}

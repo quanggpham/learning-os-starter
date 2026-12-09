@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from . import __version__, insights, learning, ops, requirements, review
+from . import __version__, insights, learning, ops, render, requirements, review
 from .db import rows, transaction
 
 
@@ -286,6 +286,13 @@ def cmd_adapters(a):
         sys.exit(0 if not problems else 1)
 
 
+def cmd_render(a):
+    """Validate and render a semantic lesson file (lesson.yaml) to HTML."""
+    src = Path(a.source).resolve()
+    out_path = Path(a.out).resolve() if a.out else None
+    out(render.render_file(src, out_path, check=a.check))
+
+
 def cmd_demo(a):
     """Copy one of the bundled example domains into a fresh folder to try the system."""
     examples = Path(__file__).resolve().parents[2] / "examples"
@@ -448,6 +455,11 @@ def main(argv=None):
     s = sub.add_parser("adapters", help="generate/check agent-runtime skill stubs")
     s.add_argument("action", choices=["sync", "check"])
     s.set_defaults(fn=cmd_adapters)
+    s = sub.add_parser("render", help="render a semantic lesson.yaml file to HTML")
+    s.add_argument("source", help="path to lesson.yaml or lesson.json")
+    s.add_argument("--out", help="output HTML file (default: lesson.html alongside source)")
+    s.add_argument("--check", action="store_true", help="exit non-zero if existing HTML is out of date")
+    s.set_defaults(fn=cmd_render)
     s = sub.add_parser("demo", help="copy an example domain into a new folder")
     s.add_argument("example")
     s.add_argument("dest")
