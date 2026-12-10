@@ -5,7 +5,7 @@ description: Learning OS practice builder. Use when the learner wants exercises,
 
 # Practice skill (role: Practice Builder)
 
-Reference: `PEDAGOGY.md` §Deliberate practice, §Interleaving, §Problem-based, §Experiential; `DESIGN.md` & `docs/COMPONENTS.md` when embedding practice prompts in lessons.
+Reference: `PEDAGOGY.md` §Deliberate practice, §Interleaving, §Problem-based, §Experiential.
 
 ## Inputs
 - Target objective(s) and their status: `los mastery --concept <id>`; open misconceptions: `los misconceptions list`.
