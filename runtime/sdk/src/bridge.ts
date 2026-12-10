@@ -18,7 +18,6 @@ export interface BridgeOptions {
   theme?: "light" | "dark" | "system";
   queue: EventQueue;
   saveState: (sessionId: string, state: Record<string, unknown>) => Promise<void>;
-  onResize?: (height: number) => void;
   onEvent?: (event: LearningEventRecord, result: DeliveryResult) => void;
   onWarning?: (message: string) => void;
   win?: Window; // for tests
@@ -64,10 +63,6 @@ export class LessonBridge {
     this.post({ los: 1, type: "status", status: this.o.queue.status() });
   }
 
-  setTheme(theme: "light" | "dark" | "system") {
-    if (this.nonce) this.post({ los: 1, type: "theme", theme });
-  }
-
   private post(message: unknown) {
     // Opaque-origin frames cannot be targeted by origin; we address the exact window object instead.
     this.o.iframe.contentWindow?.postMessage(message, "*");
@@ -94,12 +89,6 @@ export class LessonBridge {
       if (msg.method === "saveState") {
         await this.o.saveState(this.o.sessionId, msg.params);
         this.reply(msg.id, true, { saved: true });
-        return;
-      }
-      if (msg.method === "resize") {
-        const height = Math.round(Number(msg.params.height));
-        this.o.onResize?.(height);
-        this.reply(msg.id, true, { height });
         return;
       }
       const p = msg.params as Record<string, unknown>;

@@ -1,4 +1,4 @@
-import { BloomLadder, Empty, ErrorBox, Icon, Loading, PageHeader, Section, STATUS, StatusBadge, useApi } from "../ui";
+import { BloomLadder, Empty, ErrorBox, Loading, PageHeader, Section, STATUS, StatusBadge, useApi } from "../ui";
 
 /** One status per concept, summarising its objectives (the weakest signal wins). */
 export function conceptStatus(statuses: string[]): string {
@@ -36,25 +36,18 @@ export default function Curriculum() {
       <WhyThisPlan plan={plan} />
       {groups.map((m: any) => (
         <Section key={m.id} title={m.title}>
-          {m.description && <p className="text-sm text-ink-secondary mb-3 max-w-[70ch]">{m.description}</p>}
-          {plan?.modules[m.id]?.rationale && (
-            <p className="text-sm mb-5 max-w-[70ch] border-l-2 border-accent pl-3 text-ink-secondary">
-              <span className="text-muted">Why it is in your plan:</span> {plan.modules[m.id].rationale}
-            </p>
-          )}
+          {m.description && <p className="text-muted mb-4 max-w-[70ch]">{m.description}</p>}
+          {plan?.modules[m.id]?.rationale && <p className="mb-4 max-w-[70ch]"><span className="text-muted">Why it is in your plan:</span> {plan.modules[m.id].rationale}</p>}
           {m.lessons.length === 0 ? <Empty>No lessons in this module yet.</Empty> : (
             <ol className="space-y-6">
               {m.lessons.map((l: any) => (
-                <li key={l.id} className="rounded-md border border-line bg-surface p-4 md:p-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <a className="font-semibold text-base text-ink hover:text-accent hover:underline" href={`#/lessons/${l.id}`}>{l.title}</a>
-                    {l.estimated_minutes && <span className="text-xs text-muted tabular-nums">About {l.estimated_minutes} min</span>}
-                  </div>
-                  <div className="mt-2.5"><BloomLadder objectives={l.objectives} /></div>
-                  <ul className="mt-3 text-sm divide-y divide-line-subtle">
+                <li key={l.id}>
+                  <a className="font-semibold hover:underline" href={`#/lessons/${l.id}`}>{l.title}</a>
+                  <div className="mt-2"><BloomLadder objectives={l.objectives} /></div>
+                  <ul className="mt-2 text-sm divide-y divide-line">
                     {l.objectives.map((o: any) => (
-                      <li key={o.id} className="py-2 grid grid-cols-[1fr_auto] gap-3 items-baseline">
-                        <span className="text-ink-secondary"><span className="text-xs font-medium text-muted capitalize mr-1.5">{o.bloom}</span>{o.description}</span>
+                      <li key={o.id} className="py-1.5 grid grid-cols-[1fr_auto] gap-3">
+                        <span><span className="text-muted capitalize">{o.bloom}:</span> {o.description}</span>
                         <StatusBadge status={o.status} />
                       </li>
                     ))}
@@ -82,28 +75,28 @@ export function WhyThisPlan({ plan }: { plan: any }) {
   return (
     <Section title="Why this plan">
       {stale && (
-        <p role="status" className="mb-4 max-w-[70ch] rounded-md border border-warning-border bg-warning-soft px-3.5 py-2.5 text-sm text-warning flex items-center gap-2">
-          <Icon name="alert" className="w-4 h-4 shrink-0" />
-          <span>↻ Your learning requirements changed after this plan was made. Ask your agent to review the plan.</span>
+        <p role="status" className="mb-4 max-w-[70ch] text-warning">
+          ↻ Your learning requirements changed after this plan was made. Ask your agent to review the plan.
         </p>
       )}
-      <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[11rem_1fr] max-w-[80ch] text-sm">
-        {req?.goals.length > 0 && <><dt className="text-muted font-medium">Built for</dt><dd><ul className="space-y-1">{req.goals.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
-        {req?.success_criteria.length > 0 && <><dt className="text-muted font-medium">Success looks like</dt><dd><ul className="space-y-1">{req.success_criteria.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
-        {req?.non_goals.length > 0 && <><dt className="text-muted font-medium">Not in scope</dt><dd><ul className="space-y-1">{req.non_goals.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
-        {plan.excluded.length > 0 && <><dt className="text-muted font-medium">Left out on purpose</dt><dd><ul className="space-y-1">{plan.excluded.map((x: any) => <li key={x.topic}>{x.topic}: <span className="text-muted">{x.reason}</span></li>)}</ul></dd></>}
-        {req?.open_questions.length > 0 && <><dt className="text-muted font-medium">Still to decide</dt><dd><ul className="space-y-1">{req.open_questions.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
+      <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[12rem_1fr] max-w-[80ch]">
+        {req?.goals.length > 0 && <><dt className="text-muted">Built for</dt><dd><ul>{req.goals.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
+        {req?.success_criteria.length > 0 && <><dt className="text-muted">Success looks like</dt><dd><ul>{req.success_criteria.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
+        {req?.non_goals.length > 0 && <><dt className="text-muted">Not in scope</dt><dd><ul>{req.non_goals.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
+        {plan.excluded.length > 0 && <><dt className="text-muted">Left out on purpose</dt><dd><ul>{plan.excluded.map((x: any) => <li key={x.topic}>{x.topic}: <span className="text-muted">{x.reason}</span></li>)}</ul></dd></>}
+        {req?.open_questions.length > 0 && <><dt className="text-muted">Still to decide</dt><dd><ul>{req.open_questions.map((g: string) => <li key={g}>{g}</li>)}</ul></dd></>}
       </dl>
-      <p className="mt-3 text-xs text-muted">To change any of this, tell your agent what changed. It keeps a history of your requirements.</p>
+      <p className="mt-3 text-sm text-muted">To change any of this, tell your agent what changed. It keeps a history of your requirements.</p>
     </Section>
   );
 }
 
 const FILL: Record<string, string> = { "text-muted": "fill-muted", "text-warning": "fill-warning", "text-success": "fill-success", "text-info": "fill-info" };
-const W = 188, H = 52, GX = 46, GY = 20;
+const W = 190, H = 46, GX = 70, GY = 22;
 
 function ConceptMap({ concepts, relationships, statusOf }: { concepts: any[]; relationships: any[]; statusOf: Record<string, string> }) {
   const prereq = relationships.filter((r) => r.type === "prerequisite");
+  // Column = length of the longest prerequisite chain (the graph is validated acyclic on sync).
   const depth: Record<string, number> = {};
   const d = (id: string, seen = new Set<string>()): number => {
     if (depth[id] !== undefined) return depth[id];
@@ -116,18 +109,18 @@ function ConceptMap({ concepts, relationships, statusOf }: { concepts: any[]; re
   const cols: string[][] = [];
   concepts.forEach((c) => (cols[depth[c.id]] ??= []).push(c.id));
   const pos: Record<string, { x: number; y: number }> = {};
-  cols.forEach((col, i) => col.forEach((id, j) => (pos[id] = { x: 16 + i * (W + GX), y: 16 + j * (H + GY) })));
-  const width = 32 + cols.length * (W + GX) - GX;
-  const height = 32 + Math.max(...cols.map((c) => c.length)) * (H + GY) - GY;
+  cols.forEach((col, i) => col.forEach((id, j) => (pos[id] = { x: 10 + i * (W + GX), y: 10 + j * (H + GY) })));
+  const width = 20 + cols.length * (W + GX) - GX;
+  const height = 20 + Math.max(...cols.map((c) => c.length)) * (H + GY) - GY;
   const title = (id: string) => concepts.find((c) => c.id === id)?.title ?? id;
 
   return (
     <>
-      <div className="overflow-x-auto rounded-lg border border-line bg-bg-subtle p-3">
-        <svg role="img" aria-labelledby="map-title" width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="w-full h-auto min-w-[680px]">
+      <div className="overflow-x-auto">
+        <svg role="img" aria-labelledby="map-title" width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="max-w-none">
           <title id="map-title">Concept map: arrows lead from a prerequisite to the concept that builds on it. The same information is listed below.</title>
           <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" className="fill-line-strong" />
             </marker>
           </defs>
@@ -141,26 +134,21 @@ function ConceptMap({ concepts, relationships, statusOf }: { concepts: any[]; re
             const done = statusOf[c.id].startsWith("demonstrated");
             return (
               <g key={c.id} transform={`translate(${p.x},${p.y})`}>
-                <rect width={W} height={H} rx="8"
-                  className={`${done ? "fill-success-soft stroke-success" : statusOf[c.id] === "developing" ? "fill-warning-soft stroke-warning" : "fill-surface stroke-line-strong"}`}
-                  strokeWidth="1.25" />
-                <text x="12" y="21" className="fill-ink text-[12.5px] font-semibold">{c.title.length > 22 ? c.title.slice(0, 21) + "…" : c.title}</text>
-                <text x="12" y="39" className={`text-[11px] ${FILL[s.cls]}`}>{s.icon} {s.label}</text>
+                <rect width={W} height={H} rx="8" className={`${done ? "fill-success-soft stroke-success" : statusOf[c.id] === "developing" ? "fill-warning-soft stroke-warning" : "fill-elevated stroke-line-strong"}`} strokeWidth="1.25" />
+                <text x="12" y="19" className="fill-ink text-[13px] font-semibold">{c.title.length > 24 ? c.title.slice(0, 23) + "…" : c.title}</text>
+                <text x="12" y="36" className={`text-[11px] ${FILL[s.cls]}`}>{s.icon} {s.label}</text>
               </g>
             );
           })}
         </svg>
       </div>
-      <ul className="mt-4 text-sm divide-y divide-line-subtle">
+      <ul className="mt-4 text-sm divide-y divide-line">
         {concepts.map((c) => {
           const needs = prereq.filter((r) => r.source_id === c.id).map((r) => title(r.target_id));
           return (
-            <li key={c.id} className="py-2.5 grid grid-cols-[1fr_auto] gap-3 items-baseline">
-              <span>
-                <span className="font-medium text-ink">{c.title}</span>
-                {c.definition && <span className="text-muted">: {c.definition}</span>}
-                {needs.length > 0 && <span className="block text-xs text-muted mt-0.5">Builds on {needs.join(", ")}</span>}
-              </span>
+            <li key={c.id} className="py-2 grid grid-cols-[1fr_auto] gap-3">
+              <span><span className="font-medium">{c.title}</span>{c.definition && <span className="text-muted">: {c.definition}</span>}
+                {needs.length > 0 && <span className="block text-xs text-muted">Builds on {needs.join(", ")}</span>}</span>
               <StatusBadge status={statusOf[c.id]} />
             </li>
           );

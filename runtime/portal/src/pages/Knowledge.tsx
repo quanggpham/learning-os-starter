@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Empty, ErrorBox, Icon, Loading, Markdown, PageHeader, Section, useApi, when } from "../ui";
+import { Empty, ErrorBox, Loading, Markdown, PageHeader, Section, useApi, when } from "../ui";
 
-const MIS_LABEL: Record<string, string> = { open: "Open", remediating: "Being remediated", resolved: "Resolved" };
+const MIS: Record<string, string> = { open: "⚠ Open", remediating: "◐ Being remediated", resolved: "✓ Resolved" };
 
 export default function Knowledge() {
   const { data, error, loading, reload } = useApi("/api/knowledge");
@@ -23,17 +23,17 @@ export default function Knowledge() {
 
       {current ? (
         <article className="mb-12">
-          <button className="btn btn-sm mb-5" onClick={() => setNote(null)}>All notes</button>
+          <button className="text-sm text-accent hover:underline mb-4" onClick={() => setNote(null)}>All notes</button>
           <div className="max-w-[72ch]"><Markdown source={current.markdown} /></div>
         </article>
       ) : (
         <Section title="Notes">
           {notes.length === 0 ? <Empty>{q ? "No notes match." : "No notes yet."}</Empty> : (
-            <ul className="divide-y divide-line-subtle">
+            <ul className="divide-y divide-line">
               {notes.map((n: any) => (
-                <li key={n.lesson_id + n.path} className="py-2.5 flex flex-wrap items-baseline justify-between gap-2">
-                  <button className="text-left hover:text-accent hover:underline font-medium text-sm text-ink" onClick={() => setNote(n.path + n.lesson_id)}>{n.title}</button>
-                  <span className="text-xs text-muted font-mono">{n.lesson_id}</span>
+                <li key={n.lesson_id + n.path} className="py-2">
+                  <button className="text-left hover:underline font-medium" onClick={() => setNote(n.path + n.lesson_id)}>{n.title}</button>
+                  <span className="text-sm text-muted"> · {n.lesson_id}</span>
                 </li>
               ))}
             </ul>
@@ -43,11 +43,11 @@ export default function Knowledge() {
 
       <Section title="Concepts">
         {concepts.length === 0 ? <Empty>{q ? "No concepts match." : "No concepts yet."}</Empty> : (
-          <dl className="divide-y divide-line-subtle">
+          <dl className="divide-y divide-line">
             {concepts.map((c: any) => (
               <div key={c.id} className="py-3">
-                <dt className="font-medium text-sm text-ink">{c.title}</dt>
-                <dd className="text-sm text-ink-secondary max-w-[68ch] mt-0.5">{c.definition || c.description || "No definition recorded."}</dd>
+                <dt className="font-medium">{c.title}</dt>
+                <dd className="text-muted max-w-[72ch]">{c.definition || c.description || "No definition recorded."}</dd>
               </div>
             ))}
           </dl>
@@ -56,20 +56,12 @@ export default function Knowledge() {
 
       <Section title="Misconceptions">
         {data.misconceptions.length === 0 ? <Empty>No misconceptions recorded. When one is found, it is tracked here until later evidence shows it is resolved.</Empty> : (
-          <ul className="divide-y divide-line-subtle">
+          <ul className="divide-y divide-line">
             {data.misconceptions.map((m: any) => (
-              <li key={m.id} className="py-3 max-w-[76ch] space-y-1">
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <span className={`inline-flex items-center gap-1 text-xs font-medium ${m.status === "resolved" ? "text-success" : "text-warning"}`}>
-                    {m.status === "resolved" ? <Icon name="check" className="w-3.5 h-3.5" />
-                      : m.status === "remediating" ? <span aria-hidden="true">◐</span>
-                      : <Icon name="alert" className="w-3.5 h-3.5" />}
-                    <span>{MIS_LABEL[m.status] ?? m.status}</span>
-                  </span>
-                  <span className="font-medium text-sm text-ink">{m.description}</span>
-                </div>
-                {m.correction && <p className="text-sm text-ink-secondary">Correct idea: {m.correction}</p>}
-                <p className="text-xs text-muted font-mono">{m.id} · {m.concept_id} · {m.severity} severity · first seen {when(m.first_observed_at)}</p>
+              <li key={m.id} className="py-3 max-w-[78ch]">
+                <p><span className={m.status === "resolved" ? "text-success" : "text-warning"}>{MIS[m.status]}</span> <span className="font-medium">{m.description}</span></p>
+                {m.correction && <p className="text-sm">Correct idea: {m.correction}</p>}
+                <p className="text-xs text-muted">{m.id} · {m.concept_id} · {m.severity} severity · first seen {when(m.first_observed_at)}</p>
               </li>
             ))}
           </ul>
@@ -81,8 +73,8 @@ export default function Knowledge() {
           <ul className="space-y-2 text-sm">
             {data.sources.map((s: any, i: number) => (
               <li key={i}>
-                {s.url ? <a className="text-accent hover:underline font-medium" href={s.url} target="_blank" rel="noreferrer">{s.title ?? s.url}</a> : <span className="font-medium text-ink">{s.title}</span>}
-                <span className="text-xs text-muted"> · {s.lesson_id}{s.type ? ` · ${s.type.replace("_", " ")}` : ""}{s.accessed ? ` · accessed ${s.accessed}` : ""}</span>
+                {s.url ? <a className="text-accent hover:underline" href={s.url} target="_blank" rel="noreferrer">{s.title ?? s.url}</a> : s.title}
+                <span className="text-muted"> · {s.lesson_id}{s.type ? ` · ${s.type.replace("_", " ")}` : ""}{s.accessed ? ` · accessed ${s.accessed}` : ""}</span>
               </li>
             ))}
           </ul>

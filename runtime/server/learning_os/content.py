@@ -10,7 +10,7 @@ import yaml
 from pydantic import ValidationError
 
 from . import contracts as c
-from . import render, requirements, review
+from . import requirements, review
 from .db import dumps, rows, transaction, utcnow
 
 MANIFEST = "manifest.yaml"
@@ -137,16 +137,6 @@ def load_tree(learning_dir: Path) -> ContentTree:
                 lesson.flashcards = _parse(c.FlashcardFile, target, root, tree.errors)
             elif art.type in c.BROWSER_ARTIFACTS - {"interactive_lesson", "playground"} and not art.description:
                 tree.warnings.append(f"{rel}: visual artifact '{art.path}' has no description (text alternative)")
-        lesson_yaml = path.parent / "lesson.yaml"
-        if lesson_yaml.is_file():
-            item_ids = (
-                {i.id for a in lesson.assessments.assessments for i in a.items}
-                if lesson.assessments
-                else None
-            )
-            _, r_errors = render.validate_lesson_document(lesson_yaml, item_ids)
-            for re_msg in r_errors:
-                tree.errors.append(f"{path.parent.relative_to(root).as_posix()}/{re_msg}")
         tree.lessons[manifest.id] = lesson
 
     _check_references(tree)

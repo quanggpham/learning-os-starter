@@ -31,11 +31,6 @@ describe("protocol validation", () => {
   ])("rejects %s", (_name, data) => {
     expect(validateLessonMessage(data).ok).toBe(false);
   });
-  it("accepts valid resize messages and rejects invalid heights", () => {
-    expect(validateLessonMessage({ los: 1, nonce: "n", id: "r1", method: "resize", params: { height: 900 } }).ok).toBe(true);
-    expect(validateLessonMessage({ los: 1, nonce: "n", id: "r2", method: "resize", params: { height: 50 } }).ok).toBe(false);
-    expect(validateLessonMessage({ los: 1, nonce: "n", id: "r3", method: "resize", params: { height: "tall" } }).ok).toBe(false);
-  });
   it("replaces implausible timestamps with the bridge clock", () => {
     const now = new Date("2026-01-01T12:00:00Z");
     expect(safeTimestamp("2026-01-01T11:00:00Z", now)).toBe("2026-01-01T11:00:00.000Z");
@@ -172,26 +167,5 @@ describe("lesson bridge", () => {
     const { send, saved, nonce } = setup();
     await send({ los: 1, nonce, id: "s", method: "saveState", params: { step: 4 } });
     expect(saved).toEqual([{ step: 4 }]);
-  });
-
-  it("relays resize and theme updates through the bridge", async () => {
-    const iframe = document.createElement("iframe");
-    document.body.appendChild(iframe);
-    const frameWin = iframe.contentWindow!;
-    const posted: any[] = [];
-    const sizes: number[] = [];
-    vi.spyOn(frameWin, "postMessage").mockImplementation((m: any) => void posted.push(m));
-    const queue = new EventQueue(async (es) => accept(es), new MemoryStore(), fast);
-    const bridge = new LessonBridge({
-      iframe, sessionId: "S-r", lessonId: "l", lessonVersion: 1, resumeState: {}, queue,
-      saveState: async () => {}, onResize: (h) => sizes.push(h),
-    });
-    bridge.start();
-    bridge.handleLoad();
-    const nonce = posted.find((m) => m.type === "init").nonce;
-    await bridge.handle({ source: frameWin, data: { los: 1, nonce, id: "rz", method: "resize", params: { height: 1120 } } } as MessageEvent);
-    expect(sizes).toEqual([1120]);
-    bridge.setTheme("dark");
-    expect(posted.some((m) => m.type === "theme" && m.theme === "dark")).toBe(true);
   });
 });

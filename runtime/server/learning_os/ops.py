@@ -262,8 +262,8 @@ def add_strategy(conn, note: str, evidence: list[str]) -> None:
 # ---------------------------------------------------------------- upgrade & adapters
 
 FRAMEWORK_PATHS = ["runtime/server", "runtime/portal", "runtime/sdk", "runtime/tests", "runtime/examples", "skills",
-                   "docs", "AGENTS.md", "CLAUDE.md", "PEDAGOGY.md", "DESIGN.md", "ARCHITECTURE.md", "README.md",
-                   "bootstrap.py", "package.json", "package-lock.json"]
+                   "AGENTS.md", "CLAUDE.md", "PEDAGOGY.md", "DESIGN.md", "ARCHITECTURE.md", "README.md", "bootstrap.py",
+                   "package.json", "package-lock.json"]
 NEVER_TOUCH = ["learning", "memory", "learning.yaml"]
 SKIP = shutil.ignore_patterns("node_modules", ".venv", "__pycache__", "dist", "*.pyc", ".pytest_cache", "test-results",
                               "playwright-report")

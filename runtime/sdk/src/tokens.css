@@ -1,231 +1,138 @@
-/* Learning OS Design Tokens — single source of truth for the Portal and generated lessons.
- * Synthesizes precision application ergonomics, editorial reading warmth, and interactive clarity.
- * Zero remote fonts or CDNs: system/locally installed typefaces with full Vietnamese diacritic support. */
-
+/* Learning OS design tokens: the single source for the portal and generated lessons (see DESIGN.md). */
 :root {
   color-scheme: light;
+  --los-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --los-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
 
-  /* Typography */
-  --los-font-sans: "Inter", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI",
-    system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --los-font-serif: "Newsreader", "Source Serif 4", "Iowan Old Style", "Noto Serif", "Palatino Linotype", Georgia,
-    Cambria, "Times New Roman", serif;
-  --los-font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", ui-monospace, monospace;
+  --los-text-xs: 0.8125rem;
+  --los-text-sm: 0.9375rem;
+  --los-text-base: 1.0625rem;
+  --los-text-lg: 1.25rem;
+  --los-text-xl: 1.625rem;
+  --los-text-2xl: 2.125rem;
+  --los-text-3xl: 2.875rem;
+  --los-leading: 1.6;
+  --los-leading-tight: 1.2;
+  --los-measure: 68ch;
 
-  /* Restrained typographic scale */
-  --los-text-2xs: 0.75rem;      /* 12px */
-  --los-text-xs: 0.8125rem;     /* 13px */
-  --los-text-sm: 0.875rem;      /* 14px */
-  --los-text-base: 0.9375rem;   /* 15px UI default */
-  --los-text-editorial: 1.0625rem; /* 17px long-form reading */
-  --los-text-lg: 1.1875rem;     /* 19px */
-  --los-text-xl: 1.4375rem;     /* 23px */
-  --los-text-2xl: 1.75rem;      /* 28px */
-  --los-text-3xl: 2.125rem;     /* 34px */
-
-  /* Unitless leading: generous vertical clearance for Vietnamese stacked diacritics */
-  --los-leading-tight: 1.22;
-  --los-leading-ui: 1.5;
-  --los-leading: 1.68;
-  --los-measure: 66ch;
-  --los-measure-wide: 80ch;
-
-  /* 4px spatial rhythm */
   --los-space-1: 4px;
   --los-space-2: 8px;
   --los-space-3: 12px;
   --los-space-4: 16px;
-  --los-space-5: 20px;
-  --los-space-6: 24px;
-  --los-space-7: 32px;
-  --los-space-8: 48px;
-  --los-space-9: 64px;
+  --los-space-5: 24px;
+  --los-space-6: 32px;
+  --los-space-7: 48px;
+  --los-space-8: 72px;
 
-  /* Architectural radii & hairlines */
-  --los-radius-xs: 4px;
   --los-radius-sm: 6px;
-  --los-radius: 8px;
-  --los-radius-lg: 12px;
+  --los-radius: 10px;
+  --los-radius-lg: 16px;
   --los-border-width: 1px;
 
-  /* Light theme — warm editorial paper + crisp structural hairlines */
-  --los-bg: #fafaf8;
-  --los-bg-subtle: #f4f3ef;
-  --los-surface: #ffffff;
-  --los-surface-hover: #f1f0eb;
+  --los-bg: #ffffff;
+  --los-surface: #f6f6f3;
   --los-elevated: #ffffff;
-
-  --los-text: #141518;
-  --los-text-secondary: #3f434a;
-  --los-text-muted: #646973;
-
-  --los-border-subtle: #ecebe6;
-  --los-border: #e0dfd9;
-  --los-border-strong: #c7c6be;
-
-  --los-accent: #2754c5;
-  --los-accent-hover: #1e46ad;
-  --los-accent-soft: #ebf0fc;
-  --los-accent-border: #c5d5f7;
+  --los-text: #16171a;
+  --los-text-muted: #595c63;
+  --los-border: #e2e2de;
+  --los-border-strong: #c9c9c3;
+  --los-accent: #2155cf;
+  --los-accent-soft: #e9effc;
   --los-accent-contrast: #ffffff;
 
-  /* Semantic learning states — always paired with a symbol or label, never color alone */
-  --los-success: #186b3d;
-  --los-success-soft: #e9f5ee;
-  --los-success-border: #b8dfc6;
-
-  --los-warning: #8b5200;
-  --los-warning-soft: #fcf3e3;
-  --los-warning-border: #ecd1a2;
-
+  /* Status colours are always paired with an icon or a word; never rely on colour alone. */
+  --los-success: #1b7342;
+  --los-success-soft: #e7f4ec;
+  --los-warning: #8f5500;
+  --los-warning-soft: #fbf1e1;
   --los-danger: #b42318;
-  --los-danger-soft: #fdeceb;
-  --los-danger-border: #f3c1bc;
+  --los-danger-soft: #fdecea;
+  --los-info: #5638c0;
+  --los-info-soft: #efebfb;
+  --los-neutral-soft: #efefec;
 
-  --los-info: #4d35b2;
-  --los-info-soft: #efecfc;
-  --los-info-border: #d0c6f7;
-
-  --los-neutral-soft: #efeee9;
-
-  /* Diagram & visualization semantics */
-  --los-diagram-bg: #f6f5f1;
+  /* Diagram semantics */
   --los-diagram-node: #ffffff;
-  --los-diagram-node-alt: #f4f3ef;
-  --los-diagram-node-stroke: #8c9099;
-  --los-diagram-edge: #858992;
+  --los-diagram-node-stroke: #8a8d94;
+  --los-diagram-edge: #8a8d94;
   --los-diagram-focus: var(--los-accent);
-  --los-diagram-flow: #186b3d;
-  --los-diagram-warn: #8b5200;
+  --los-diagram-muted: #c9c9c3;
+  --los-diagram-flow: #1b7342;
   --los-diagram-fault: #b42318;
-  --los-diagram-muted: #c7c6be;
 
-  /* Subtle elevation (hairlines remain primary) */
-  --los-shadow-xs: 0 1px 2px rgb(20 21 24 / 0.04);
-  --los-shadow-sm: 0 1px 3px rgb(20 21 24 / 0.05), 0 1px 2px rgb(20 21 24 / 0.03);
-  --los-shadow: 0 2px 8px rgb(20 21 24 / 0.05), 0 8px 24px rgb(20 21 24 / 0.04);
+  --los-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --los-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.05);
 
-  /* Motion — responds only to learner action; zeroed under prefers-reduced-motion */
   --los-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --los-duration-fast: 100ms;
-  --los-duration: 180ms;
-  --los-duration-slow: 280ms;
+  --los-duration-fast: 120ms;
+  --los-duration: 200ms;
+  --los-duration-slow: 320ms;
 
   --los-focus: 0 0 0 2px var(--los-bg), 0 0 0 4px var(--los-accent);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  /* Layered near-black surface ladder */
-  --los-bg: #0b0c0e;
-  --los-bg-subtle: #111317;
-  --los-surface: #16181d;
-  --los-surface-hover: #1d2027;
-  --los-elevated: #1c1f26;
-
-  --los-text: #f0f1f4;
-  --los-text-secondary: #c5c8d0;
-  --los-text-muted: #8b909c;
-
-  --los-border-subtle: #1f222a;
-  --los-border: #2a2e38;
-  --los-border-strong: #3c414f;
-
-  --los-accent: #7aa2ff;
-  --los-accent-hover: #96b6ff;
-  --los-accent-soft: #17213a;
-  --los-accent-border: #2a3e6e;
-  --los-accent-contrast: #091021;
-
-  --los-success: #67d496;
-  --los-success-soft: #11241a;
-  --los-success-border: #214933;
-
-  --los-warning: #f0bc65;
-  --los-warning-soft: #261d10;
-  --los-warning-border: #4d391b;
-
-  --los-danger: #ff8b80;
-  --los-danger-soft: #2a1413;
-  --los-danger-border: #552724;
-
-  --los-info: #b4a2ff;
-  --los-info-soft: #1f1a36;
-  --los-info-border: #3a3066;
-
-  --los-neutral-soft: #1e2128;
-
-  --los-diagram-bg: #111317;
-  --los-diagram-node: #1b1e25;
-  --los-diagram-node-alt: #16181d;
-  --los-diagram-node-stroke: #666c7a;
-  --los-diagram-edge: #6f7584;
-  --los-diagram-focus: var(--los-accent);
-  --los-diagram-flow: #67d496;
-  --los-diagram-warn: #f0bc65;
-  --los-diagram-fault: #ff8b80;
-  --los-diagram-muted: #3c414f;
-
-  --los-shadow-xs: 0 0 0 1px var(--los-border-subtle);
-  --los-shadow-sm: 0 0 0 1px var(--los-border);
-  --los-shadow: 0 0 0 1px var(--los-border), 0 8px 24px rgb(0 0 0 / 0.35);
+  --los-bg: #111214;
+  --los-surface: #18191c;
+  --los-elevated: #1f2024;
+  --los-text: #ececee;
+  --los-text-muted: #a5a8ae;
+  --los-border: #2c2e33;
+  --los-border-strong: #3d4047;
+  --los-accent: #86a8ff;
+  --los-accent-soft: #1c2643;
+  --los-accent-contrast: #0b1020;
+  --los-success: #6fd39a;
+  --los-success-soft: #14271c;
+  --los-warning: #f2bd6b;
+  --los-warning-soft: #2c2213;
+  --los-danger: #ff8f84;
+  --los-danger-soft: #2f1714;
+  --los-info: #b8a7ff;
+  --los-info-soft: #221d36;
+  --los-neutral-soft: #24262a;
+  --los-diagram-node: #1f2024;
+  --los-diagram-node-stroke: #8d9098;
+  --los-diagram-edge: #8d9098;
+  --los-diagram-muted: #3d4047;
+  --los-diagram-flow: #6fd39a;
+  --los-diagram-fault: #ff8f84;
+  --los-shadow-sm: none;
+  --los-shadow: 0 0 0 1px var(--los-border);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --los-bg: #0b0c0e;
-    --los-bg-subtle: #111317;
-    --los-surface: #16181d;
-    --los-surface-hover: #1d2027;
-    --los-elevated: #1c1f26;
-
-    --los-text: #f0f1f4;
-    --los-text-secondary: #c5c8d0;
-    --los-text-muted: #8b909c;
-
-    --los-border-subtle: #1f222a;
-    --los-border: #2a2e38;
-    --los-border-strong: #3c414f;
-
-    --los-accent: #7aa2ff;
-    --los-accent-hover: #96b6ff;
-    --los-accent-soft: #17213a;
-    --los-accent-border: #2a3e6e;
-    --los-accent-contrast: #091021;
-
-    --los-success: #67d496;
-    --los-success-soft: #11241a;
-    --los-success-border: #214933;
-
-    --los-warning: #f0bc65;
-    --los-warning-soft: #261d10;
-    --los-warning-border: #4d391b;
-
-    --los-danger: #ff8b80;
-    --los-danger-soft: #2a1413;
-    --los-danger-border: #552724;
-
-    --los-info: #b4a2ff;
-    --los-info-soft: #1f1a36;
-    --los-info-border: #3a3066;
-
-    --los-neutral-soft: #1e2128;
-
-    --los-diagram-bg: #111317;
-    --los-diagram-node: #1b1e25;
-    --los-diagram-node-alt: #16181d;
-    --los-diagram-node-stroke: #666c7a;
-    --los-diagram-edge: #6f7584;
-    --los-diagram-focus: var(--los-accent);
-    --los-diagram-flow: #67d496;
-    --los-diagram-warn: #f0bc65;
-    --los-diagram-fault: #ff8b80;
-    --los-diagram-muted: #3c414f;
-
-    --los-shadow-xs: 0 0 0 1px var(--los-border-subtle);
-    --los-shadow-sm: 0 0 0 1px var(--los-border);
-    --los-shadow: 0 0 0 1px var(--los-border), 0 8px 24px rgb(0 0 0 / 0.35);
+    --los-bg: #111214;
+    --los-surface: #18191c;
+    --los-elevated: #1f2024;
+    --los-text: #ececee;
+    --los-text-muted: #a5a8ae;
+    --los-border: #2c2e33;
+    --los-border-strong: #3d4047;
+    --los-accent: #86a8ff;
+    --los-accent-soft: #1c2643;
+    --los-accent-contrast: #0b1020;
+    --los-success: #6fd39a;
+    --los-success-soft: #14271c;
+    --los-warning: #f2bd6b;
+    --los-warning-soft: #2c2213;
+    --los-danger: #ff8f84;
+    --los-danger-soft: #2f1714;
+    --los-info: #b8a7ff;
+    --los-info-soft: #221d36;
+    --los-neutral-soft: #24262a;
+    --los-diagram-node: #1f2024;
+    --los-diagram-node-stroke: #8d9098;
+    --los-diagram-edge: #8d9098;
+    --los-diagram-muted: #3d4047;
+    --los-diagram-flow: #6fd39a;
+    --los-diagram-fault: #ff8f84;
+    --los-shadow-sm: none;
+    --los-shadow: 0 0 0 1px var(--los-border);
   }
 }
 

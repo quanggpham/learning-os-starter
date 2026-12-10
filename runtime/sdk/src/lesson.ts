@@ -56,11 +56,6 @@ function emitStatus() {
   statusListeners.forEach((fn) => fn(s));
 }
 
-function applyFrameTheme(theme?: string) {
-  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-  else if (theme === "system") delete document.documentElement.dataset.theme;
-}
-
 window.addEventListener("message", (e: MessageEvent) => {
   if (e.source !== window.parent || window.parent === window) return;
   const m = e.data;
@@ -71,11 +66,9 @@ window.addEventListener("message", (e: MessageEvent) => {
     ctx = { sessionId: init.sessionId, lessonId: init.lessonId, lessonVersion: init.lessonVersion,
             resumeState: init.resumeState ?? {} };
     state = { ...ctx.resumeState };
-    applyFrameTheme(init.theme);
+    if (init.theme === "light" || init.theme === "dark") document.documentElement.dataset.theme = init.theme;
     connectedResolve(ctx);
     emitStatus();
-  } else if (m.type === "theme") {
-    applyFrameTheme(m.theme);
   } else if (m.type === "status") {
     lastStatus = m.status;
     emitStatus();
@@ -93,7 +86,7 @@ setTimeout(() => {
   }
 }, window.parent === window ? 0 : 3000);
 
-function rpc(method: "event" | "saveState" | "resize", params: Record<string, unknown>): Promise<any> {
+function rpc(method: "event" | "saveState", params: Record<string, unknown>): Promise<any> {
   return ready.then((c) => {
     if (!c || !nonce) throw new Error("Not connected to Learning OS; nothing was recorded.");
     const id = newEventId();
@@ -266,17 +259,6 @@ function bindForm(form: HTMLFormElement) {
   const saved = state[key];
   if (textarea && saved?.draft) textarea.value = saved.draft;
   if (saved?.done) feedback.textContent = "You completed this earlier in this session.";
-  let countEl: HTMLElement | null = null;
-  if (textarea && (kind === "feynman" || kind === "explain")) {
-    countEl = el("p", "los-word-count");
-    const updateCount = () => {
-      const words = textarea.value.trim() ? textarea.value.trim().split(/\s+/).length : 0;
-      countEl!.textContent = `${words} word${words === 1 ? "" : "s"}`;
-    };
-    updateCount();
-    textarea.insertAdjacentElement("afterend", countEl);
-    textarea.addEventListener("input", updateCount);
-  }
   textarea?.addEventListener("input", () => Learning.saveState({ [key]: { ...(state[key] ?? {}), draft: textarea.value } }));
 
   onSubmit(form, async () => {
@@ -358,44 +340,6 @@ function bindForm(form: HTMLFormElement) {
   }
 }
 
-function wireCodeBlocks() {
-  document.querySelectorAll<HTMLButtonElement>("[data-los-copy]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const block = btn.closest(".los-code-block");
-      const code = block?.querySelector("pre code")?.textContent ?? "";
-      if (!code) return;
-      try {
-        await navigator.clipboard.writeText(code);
-        btn.textContent = "Copied";
-        setTimeout(() => (btn.textContent = "Copy"), 1500);
-      } catch {
-        btn.textContent = "Select to copy";
-        setTimeout(() => (btn.textContent = "Copy"), 1800);
-      }
-    });
-  });
-}
-
-function observeFrameHeight() {
-  if (window.parent === window || typeof ResizeObserver === "undefined") return;
-  let lastHeight = 0;
-  let timer: ReturnType<typeof setTimeout> | null = null;
-  const sendHeight = () => {
-    if (!ctx || !nonce) return;
-    const h = Math.max(400, Math.min(20_000, Math.ceil(document.documentElement.scrollHeight)));
-    if (Math.abs(h - lastHeight) < 8) return;
-    lastHeight = h;
-    void rpc("resize", { height: h }).catch(() => undefined);
-  };
-  const schedule = () => {
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(sendHeight, 120);
-  };
-  const ro = new ResizeObserver(schedule);
-  ro.observe(document.body);
-  ready.then((c) => { if (c) schedule(); });
-}
-
 function boot() {
   if (!document.querySelector(".los-status")) {
     const pill = el("div", "los-status");
@@ -404,8 +348,6 @@ function boot() {
     document.body.append(pill);
   }
   emitStatus();
-  wireCodeBlocks();
-  observeFrameHeight();
   ready.then((c) => {
     if (!c) return;
     document.querySelectorAll<HTMLFormElement>("form[data-los]").forEach(bindForm);
